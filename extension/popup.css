@@ -53,7 +53,14 @@ button.link-btn { background: #fff; color: #0b5cad; padding: 3px 8px; font-size:
 .quiz-head h2 { font-size: 14px; margin: 0; }
 .quiz > .meta { font-size: 12px; margin: 2px 0 6px; }
 button.send-all { padding: 3px 10px; font-size: 12px; }
-.head-actions { display: flex; gap: 6px; }
+.head-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.quiz-head { flex-wrap: wrap; }
+.hidden { display: none !important; }
+.fill-panel { margin: 0 0 10px; padding: 8px; border: 1px solid #c7d2fe; border-radius: 8px; background: #f8faff; }
+textarea.fill-input { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, Consolas, monospace; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; resize: vertical; }
+.result.warn { color: #92400e; font-weight: 600; }
+.fill-panel .send-row button { padding: 3px 12px; font-size: 12px; line-height: 1.4; }
+ul.fill-errors { margin: 2px 0 0; padding-left: 18px; font-weight: 400; }
 button.secondary-btn { padding: 3px 10px; font-size: 12px; background: #fff; color: #0b5cad; }
 button.icon-btn { padding: 2px 4px; background: #fff; color: #6b7280; border-color: #e5e7eb; }
 button.icon-btn:hover { color: #0b5cad; border-color: #0b5cad; }

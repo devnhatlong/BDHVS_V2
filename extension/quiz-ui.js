@@ -58,6 +58,38 @@ function questionToText(q, n) {
   return lines.join("\n");
 }
 
+/**
+ * Đọc danh sách đáp án người dùng dán vào. Nhận các dạng:
+ *   const answers = ["C", "C", "A", ...];   (có thể "A,C" cho câu nhiều đáp án)
+ *   1.C 2.A 3-B  /  1: C  /  Câu 1: C
+ *   C, C, A, B   /   C C A B   /   CCAB
+ * Trả về mảng theo thứ tự câu: [["C"], ["C"], ["A","C"], ...] (ô trống = bỏ qua câu đó).
+ */
+function parseAnswerList(text) {
+  const letters = (s) => s.toUpperCase().split(/[\s,&+/]+/).filter((x) => /^[A-H]$/.test(x));
+
+  // 1. Các chuỗi trong nháy: "C", 'A', "A,C"
+  const quoted = [...text.matchAll(/["'`]\s*([A-Ha-h](?:\s*[,&+/]\s*[A-Ha-h])*)\s*["'`]/g)];
+  if (quoted.length) return quoted.map((m) => letters(m[1]));
+
+  // 2. Có đánh số: 1.C  2) A  Câu 3: B
+  const numbered = [...text.matchAll(/(\d+)\s*[.:)\-]?\s*([A-Ha-h](?:\s*[,&+/]\s*[A-Ha-h])*)(?![A-Za-z])/g)];
+  if (numbered.length) {
+    const out = [];
+    for (const m of numbered) out[Number(m[1]) - 1] = letters(m[2]);
+    return Array.from(out, (x) => x || []);
+  }
+
+  // 3. Chữ cái rời: C, C, A  hoặc  C C A
+  const loose = text.match(/(?<![A-Za-z])[A-H](?![A-Za-z])/g);
+  if (loose && loose.length > 1) return loose.map((l) => [l]);
+
+  // 4. Viết liền: CCAB
+  const compact = text.replace(/\s+/g, "").toUpperCase();
+  if (/^[A-H]+$/.test(compact)) return [...compact].map((l) => [l]);
+  return loose ? loose.map((l) => [l]) : [];
+}
+
 function questionItem(tab, q, idx, saved) {
   let state = currentState(q, saved);
 
@@ -153,6 +185,24 @@ function questionItem(tab, q, idx, saved) {
     send.title = can ? "" : picked().length ? "Đáp án chưa đổi so với lần gửi trước" : "Chưa chọn đáp án";
   }
 
+  /** Chọn đáp án theo chữ cái (["C"] hoặc ["A","C"] cho câu nhiều đáp án). Trả lỗi nếu không hợp lệ. */
+  const toIdxs = (letters) => letters.map((l) => l.charCodeAt(0) - 65);
+  /** Kiểm tra đáp án có hợp lệ với câu này không (không thay đổi gì). Trả "" nếu hợp lệ. */
+  api.validate = (letters) => {
+    if (!letters?.length) return "thiếu đáp án";
+    if (!q.options.length) return "câu hỏi chưa tải đáp án";
+    const multi = q.options.some((o) => o.multi);
+    if (!multi && letters.length > 1) return `chỉ được chọn 1 đáp án (đang có ${letters.join(", ")})`;
+    const bad = toIdxs(letters).find((i) => i < 0 || i >= q.options.length);
+    if (bad != null) return `không có đáp án ${letter(bad)} (chỉ có A–${letter(q.options.length - 1)})`;
+    return "";
+  };
+  api.select = (letters) => {
+    const idxs = toIdxs(letters);
+    form.querySelectorAll("input").forEach((inp, i) => (inp.checked = idxs.includes(i)));
+    syncSend();
+  };
+
   form.addEventListener("submit", (e) => { e.preventDefault(); if (api.dirty()) api.submit(); });
   form.addEventListener("change", () => { syncSend(); api.onChange?.(); });
   api.isDone = () => isDone(state.status);
@@ -211,12 +261,55 @@ async function loadPageQuestions() {
   copyAll.dataset.done = "Đã sao chép";
   copyAll.addEventListener("click", () => copyText(items.map((it) => it.text()).join("\n\n"), copyAll));
 
+  // Điền đáp án từ danh sách dán vào (chỉ chọn, không gửi).
+  const fillBtn = el("button", { className: "secondary-btn", type: "button", title: "Dán danh sách đáp án để tự chọn" },
+    icon("list-checks", { size: 14 }), "Điền đáp án");
+  const fillInput = el("textarea", { rows: 4, className: "fill-input",
+    placeholder: 'Dán đáp án theo thứ tự câu, ví dụ:\nconst answers = ["C", "C", "A", "B"];\nhoặc: C, C, A, B  ·  1C 2C 3A 4B  ·  CCAB' });
+  const fillMsg = el("div", { className: "result muted" });
+  const fillPanel = el("div", { className: "fill-panel hidden" },
+    fillInput,
+    el("div", { className: "send-row" },
+      el("button", { type: "button", className: "send", onclick: () => {
+        const list = parseAnswerList(fillInput.value);
+        const fail = (lines) => {
+          fillMsg.replaceChildren(el("div", { textContent: "Chưa điền gì vì danh sách đáp án không hợp lệ:" }),
+            el("ul", { className: "fill-errors" }, lines.map((t) => el("li", { textContent: t }))));
+          fillMsg.className = "result bad";
+        };
+        if (!list.length) return fail(["Không đọc được đáp án nào."]);
+
+        // Kiểm tra toàn bộ trước; chỉ điền khi mọi câu đều hợp lệ.
+        const problems = [];
+        if (list.length !== items.length) {
+          problems.push(`Có ${list.length} đáp án nhưng trang có ${items.length} câu.`);
+        }
+        items.forEach((it, i) => {
+          if (i >= list.length) return;
+          const err = it.validate(list[i]);
+          if (err) problems.push(`Câu ${i + 1}: ${err}.`);
+        });
+        if (problems.length) return fail(problems);
+
+        items.forEach((it, i) => it.select(list[i]));
+        armed = false;
+        refresh();
+        fillMsg.textContent = `Đã chọn đáp án cho ${items.length}/${items.length} câu. Kiểm tra lại rồi bấm "Gửi tất cả".`;
+        fillMsg.className = "result ok";
+      } }, "Điền"),
+      el("button", { type: "button", className: "secondary-btn", onclick: () => fillPanel.classList.add("hidden") }, "Đóng")
+    ),
+    fillMsg
+  );
+  fillBtn.addEventListener("click", () => { fillPanel.classList.toggle("hidden"); fillInput.focus(); });
+
   const box = el("section", { className: "quiz" },
     el("div", { className: "quiz-head" },
       el("h2", { textContent: hasVideo ? "Câu hỏi trong video" : "Câu hỏi trên trang" }),
-      el("div", { className: "head-actions" }, copyAll, sendAll)
+      el("div", { className: "head-actions" }, fillBtn, copyAll, sendAll)
     ),
     summary,
+    fillPanel,
     el("ol", { className: "q-list" }, items.map((it) => it.li))
   );
   refresh();
