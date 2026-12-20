@@ -1,0 +1,85 @@
+const $ = (s) => document.querySelector(s);
+const statusEl = $("#status");
+const resultEl = $("#result");
+const loadBtn = $("#load");
+const copyBtn = $("#copy");
+
+let lastData = null;
+
+const setStatus = (text, cls = "muted") => {
+  statusEl.textContent = text;
+  statusEl.className = cls;
+};
+
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  children.flat().forEach((c) => c != null && node.append(c));
+  return node;
+};
+
+function render(data) {
+  resultEl.replaceChildren();
+  for (const course of data.courses) {
+    const total = course.chapters.reduce((n, c) => n + c.items.length, 0);
+    const done = course.chapters.reduce((n, c) => n + c.items.filter((i) => i.completed).length, 0);
+
+    const box = el("section", { className: "course" },
+      el("h2", { textContent: course.name }),
+      el("div", {
+        className: course.error ? "meta error" : "meta muted",
+        textContent: course.error || `${course.chapters.length} bài · ${total} mục · đã xong ${done}/${total}`
+      })
+    );
+
+    course.chapters.forEach((ch, idx) => {
+      const list = el("ul", {},
+        ch.items.map((it) =>
+          el("li", {},
+            el("a", { href: it.url, textContent: it.title, title: it.note, target: "_blank" }),
+            it.completed ? el("span", { className: "tag done", textContent: "đã xong" }) : null,
+            it.graded ? el("span", { className: "tag", textContent: "tính điểm" }) : null
+          )
+        )
+      );
+      box.append(el("details", { open: idx === 0 }, el("summary", { textContent: ch.title }), list));
+    });
+
+    resultEl.append(box);
+  }
+}
+
+loadBtn.addEventListener("click", async () => {
+  loadBtn.disabled = true;
+  copyBtn.disabled = true;
+  resultEl.replaceChildren();
+  setStatus("Đang lấy danh sách bài học…");
+
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab?.url || !/^https:\/\/[^/]*binhdanhocvuso\.gov\.vn\//.test(tab.url)) {
+      throw new Error("Hãy mở trang binhdanhocvuso.gov.vn (đã đăng nhập) rồi thử lại.");
+    }
+
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: collectCourses
+    });
+
+    if (!result?.ok) throw new Error(result?.error || "Không lấy được dữ liệu.");
+
+    lastData = result;
+    render(result);
+    copyBtn.disabled = false;
+    setStatus(`Đã lấy ${result.courses.length} khóa học.`);
+  } catch (e) {
+    setStatus(e.message || String(e), "error");
+  } finally {
+    loadBtn.disabled = false;
+  }
+});
+
+copyBtn.addEventListener("click", async () => {
+  if (!lastData) return;
+  await navigator.clipboard.writeText(JSON.stringify(lastData, null, 2));
+  setStatus("Đã sao chép JSON vào clipboard.");
+});

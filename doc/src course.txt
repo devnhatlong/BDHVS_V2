@@ -1,0 +1,1499 @@
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<!--[if lte IE 9]><html class="ie ie9 lte9" lang="vi"><![endif]-->
+<!--[if !IE]><!--><html lang="vi"><!--<![endif]-->
+<head dir="ltr">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/images/favicon.0721274e3a61.png"/>
+    <script src="https://www.google.com/recaptcha/api.js?hl=vi"></script>
+
+
+  
+      <title>
+       Khóa học | LamDong-CCVC | LamDong
+      </title>
+  
+
+      <script type="text/javascript">
+        /* immediately break out of an iframe if coming from the marketing website */
+        (function(window) {
+          if (window.location !== window.top.location) {
+            window.top.location = window.location;
+          }
+        })(this);
+      </script>
+
+  
+
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/i18n/vi/djangojs.85ea74e6d213.js"></script>
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/ie11_find_array.bd1c6dc7a133.js"></script>
+
+  
+  
+
+    <link href="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/css/lms-style-vendor.07346f46414e.css" rel="stylesheet" type="text/css" />
+
+
+
+      <link rel="stylesheet" href="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/css/bootstrap/lms-main.a4213671681d.css" type="text/css" media="all" />
+
+    
+    
+<script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/lms-base-vendor.188b06b0a06d.js" charset="utf-8"></script>
+
+
+    
+    
+<script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/lms-base-application.2062f84b79fa.js" charset="utf-8"></script>
+
+
+
+  
+    
+    
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/bundles/commons.9ecee929bc007d1c72d0.66eb099990f4.js" ></script>
+
+
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/common/js/vendor/bootstrap.bundle.6866f102282d.js"></script>
+
+  <script>
+    window.baseUrl = "https://cdn.binhdanhocvuso.gov.vn/static/";
+    (function (require) {
+      require.config({
+          baseUrl: window.baseUrl
+      });
+    }).call(this, require || RequireJS.require);
+  </script>
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/lms/js/require-config.38226099c6ad.js"></script>
+  
+    <script type="text/javascript">
+        (function (require) {
+          require.config({
+              paths: {
+                'course_bookmarks/js/views/bookmark_button': 'course_bookmarks/js/views/bookmark_button.d4cfaf3361fa',
+'js/views/message_banner': 'js/views/message_banner.91290dbe25ba',
+'moment': 'common/js/vendor/moment-with-locales.43ec67e44612',
+'moment-timezone': 'common/js/vendor/moment-timezone-with-data.60142e6c4416',
+'js/courseware/course_info_events': 'js/courseware/course_info_events.2fc35b57627f',
+'js/courseware/accordion_events': 'js/courseware/accordion_events.6064c7809de5',
+'js/dateutil_factory': 'js/dateutil_factory.84670a6ecfae',
+'js/courseware/link_clicked_events': 'js/courseware/link_clicked_events',
+'js/courseware/toggle_element_visibility': 'js/courseware/toggle_element_visibility.d5f10bc65ed0',
+'js/student_account/logistration_factory': 'js/student_account/logistration_factory.195103f78f1e',
+'js/courseware/courseware_factory': 'js/courseware/courseware_factory.1504fc10caef',
+'js/groups/views/cohorts_dashboard_factory': 'js/groups/views/cohorts_dashboard_factory.ca68388d81d6',
+'js/groups/discussions_management/discussions_dashboard_factory': 'js/discussions_management/views/discussions_dashboard_factory.2e10d9097343',
+'draggabilly': 'js/vendor/draggabilly.26caba6f7187',
+'hls': 'common/js/vendor/hls.8f15a0109b05'
+            }
+          });
+        }).call(this, require || RequireJS.require);
+    </script>
+  
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+<script type="application/json" id="user-metadata">
+    {"username": "060200010846", "user_id": 5635371, "course_id": "course-v1:LamDong+LamDong-CCVC+LD02", "enrollment_mode": "audit", "upgrade_link": null, "upgrade_price": "Free", "audit_access_deadline": null, "course_duration": null, "pacing_type": "instructor_paced", "has_staff_access": false, "forum_roles": [["Student"]], "partition_groups": {"Nh\u00f3m Ch\u01b0\u01a1ng tr\u00ecnh Tuy\u1ec3n sinh": [1, "D\u1ef1 th\u00ednh"]}, "has_non_audit_enrollments": false, "program_key_fields": null, "email": "dev.nhatlong@gmail.com", "schedule_start": null, "enrollment_time": "2026-12-18T09:06:08.971710+00:00", "course_start": "2025-12-31T17:00:00+00:00", "course_end": null, "dynamic_upgrade_deadline": null, "course_upgrade_deadline": null, "course_key_fields": {"org": "LamDong", "course": "LamDong-CCVC", "run": "LD02"}}
+</script>
+
+  
+
+  
+
+
+  
+
+
+<!-- dummy Segment -->
+<script type="text/javascript">
+  var analytics = {
+    track: function() { return; },
+    trackLink: function() { return; },
+    pageview: function() { return; },
+    page: function() { return; }
+  };
+</script>
+<!-- end dummy Segment -->
+
+
+  <meta name="path_prefix" content="">
+  
+
+  <meta name="openedx-release-line" content="koa" />
+
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G\u002D6YZT020LYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G\u002D6YZT020LYT');
+  </script>
+
+
+
+</head>
+
+<body class="ltr None lang_vi">
+
+
+<div id="page-prompt"></div>
+  <div class="window-wrap" dir="ltr">
+    
+    <a class="nav-skip sr-only sr-only-focusable" href="#main">Vào thẳng nội dung chính</a>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="global-header slim">
+    <div class="main-header">
+        
+
+
+
+
+
+
+
+<h1 class="header-logo">
+    <a href="/">
+      
+        <img  class="logo" src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/images/logo.3f00cc53bbc3.png" alt="Trang chủ LamDong"/>
+      
+    </a>
+    <div class="course-header" style="display:none;">
+      <span class="provider">Bộ Giáo dục và Đào tạo:</span>
+      <span class="course-number">LamDong-CCVC</span>
+      
+      <span class="course-name">Chương trình Phổ cập kỹ năng số dành cho cán bộ, công chức, viên chức và người lao động trong cơ quan nhà nước</span>
+    </div>
+</h1>
+
+        <div class="hamburger-menu" role="button" aria-label=Options Menu aria-expanded="false" aria-controls="mobile-menu" tabindex="0">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+        </div>
+            
+
+
+
+
+
+
+
+
+<div class="nav-links">
+  <div class="main">
+    <div class="mobile-nav-item hidden-mobile nav-item nav-tab" style="margin-right: 20px;">
+      <a class="tab-nav-link discover-new-link" href="/help">
+          Hướng dẫn học
+      </a>
+    </div>
+    <div class="mobile-nav-item hidden-mobile nav-item nav-tab" style="margin-right: 20px;">
+        <a class="tab-nav-link discover-new-link" href="/courses"
+            rel="noopener noreferrer">
+            Khóa học
+        </a>
+    </div>
+  </div>
+  <div class="secondary">
+    <div class="mobile-nav-item hidden-mobile nav-item nav-tab">
+      <a class="header__control-course tab-nav-link" href="/dashboard"
+            aria-current="false">
+            <!-- <span class="material-icons-outlined">menu_book</span> -->
+            Khóa học của tôi
+      </a>
+    </div>
+    
+
+
+
+
+
+
+<div class="nav-item hidden-mobile toggle-user-dropdown" role="button" aria-label=Options Menu aria-expanded="false" tabindex="0" aria-controls="user-menu">
+    <div class="menu-title">
+        <img data-hj-suppress class="user-image-frame" src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/images/profiles/default_50.b21f7b798e3e.png" alt="">
+        <!-- <span class="sr-only">Bảng thông tin của:</span>
+        <span data-hj-suppress class="username">060200010846</span> -->
+    </div>
+</div>
+<div class="nav-item hidden-mobile nav-item-dropdown" tabindex="-1">
+    <!-- <div class="toggle-user-dropdown" role="button" aria-label=Options Menu aria-expanded="false" tabindex="0" aria-controls="user-menu">
+        <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </div> -->
+    <div class="dropdown-user-menu hidden" aria-label=Lựa chọn khác role="menu" id="user-menu" tabindex="-1">
+            <div class="mobile-nav-item dropdown-item dropdown-nav-item"><a href="/dashboard" role="menuitem">Bảng thông tin</a></div>
+
+        <div class="mobile-nav-item dropdown-item dropdown-nav-item"><a href="/u/060200010846" role="menuitem">Hồ sơ</a></div>
+        <div class="mobile-nav-item dropdown-item dropdown-nav-item"><a href="/account/settings" role="menuitem">Tài khoản</a></div>
+        <div class="mobile-nav-item dropdown-item dropdown-nav-item"><a href="/logout" role="menuitem">Đăng xuất</a></div>
+    </div>
+</div>
+
+  </div>
+</div>
+
+    </div>
+    <div class="mobile-menu hidden" aria-label=Lựa chọn khác role="menu" id="mobile-menu"></div>
+</header>
+
+<div class="breaking-news-ticker">
+    <div class="ticker-container"></div>
+</div>
+
+<!--[if lte IE 9]>
+<div class="ie-banner" aria-hidden="true"><strong>Cảnh báo:</strong> Trình duyệt của bạn không được hỗ trợ đầy đủ. Chúng tôi khuyên bạn nên sử dụng <a href="https://www.google.com/chrome" rel="noopener" target="_blank">Chrome</a> hoặc <a href="http://www.mozilla.org/firefox" rel="noopener" target="_blank">Firefox</a>.</div>
+<![endif]-->
+
+
+<style>
+    .breaking-news-ticker {
+        background-color: #99d9ea;
+        color: #000 !important;
+        padding: 5px;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+        height: 35px;
+        display: none;
+    }
+    .ticker-container {
+        display: inline-block;
+        white-space: nowrap;
+        animation: ticker linear infinite;
+        animation-play-state: running;
+    }
+    .ticker-item {
+        display: inline-block;
+        margin-right: 1000px;
+        font-size: 16px !important;
+    }
+    .ticker-link {
+        color: #555555 !important;
+    }
+
+    @keyframes ticker {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+</style>
+
+<script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/js/breaking-news.98495f0b852e.js"></script>
+
+
+        
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    <div class="marketing-hero"></div>
+
+    <div class="content-wrapper main-container" id="content" dir="ltr">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+<script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/lms-proctoring.6fa4f78210c6.js" charset="utf-8"></script>
+
+
+        <script type="text/template" id="proctored-exam-status-tpl">
+            <div class="exam-timer">
+    <%
+        function gtLtEscape(str) {
+            return String(str)
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+        }
+    %>
+    <div id="turn_in_exam_id" class="pull-right turn_in_exam" role="region" aria-label="<%- gettext('Exam timer and end exam button')%>">
+        <span>
+            <% if(attempt_status !== 'ready_to_submit') {%>
+                <button class="exam-button-turn-in-exam btn btn-pl-primary btn-primary">
+                    <%- gettext("End My Exam") %>
+                </button>
+            <% } %>
+        </span>
+        <span class="sr timer-announce" aria-live="assertive"></span>
+        <span class="exam-timer-clock">
+            <h3 id="time_remaining_id">
+                <b>
+                </b>
+            </h3>
+            <button role="button" id="toggle_timer" class="btn btn-primary" aria-label="<%- gettext("Hide Timer") %>" aria-pressed="false">
+                <i class="fa fa-eye-slash" aria-hidden="true"></i>
+            </button>
+        </span>
+    </div>
+    <div class='exam-text js-exam-text' data-show-long="true">
+        <% // xss-lint: disable=underscore-not-escaped %>
+        <%= interpolate_text(gettext('You are taking "{exam_link}" as {exam_type}. '), {exam_link: "<a href='" + exam_url_path + "'>"+gtLtEscape(exam_display_name)+"</a>", exam_type: gettext('a timed exam')}) %>
+        <span class="js-exam-additional-text" aria-hidden="false">
+            <%- gettext('The timer on the right shows the time remaining in the exam.') %>
+            <%- gettext('To receive credit for problems, you must select "Submit" for each problem before you select "End My Exam".') %>
+        </span>
+        <button class="js-toggle-show-more btn btn-link" data-show-more-text="<%- gettext('Show More') %>" data-show-less-text="<%- gettext('Show Less') %>">
+            <%- gettext('Show Less') %>
+        </button>
+    </div>
+</div>
+
+        </script>
+    <div class="proctored_exam_status"></div>
+
+    
+        <nav class="navbar course-tabs pb-0 navbar-expand" aria-label="Khóa học">
+            <ul class="navbar-nav mr-auto">
+                    
+                    <li class="nav-item active">
+                        <a href="/courses/course-v1:LamDong+LamDong-CCVC+LD02/course/" class="nav-link">
+                            Khóa học
+                                <span class="sr-only">, vị trí hiện tại</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item ">
+                        <a href="/courses/course-v1:LamDong+LamDong-CCVC+LD02/progress" class="nav-link">
+                            Tiến độ học tập
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item ">
+                        <a href="/courses/course-v1:LamDong+LamDong-CCVC+LD02/course_wiki" class="nav-link">
+                            Wiki
+                        </a>
+                    </li>
+            </ul>
+        </nav>
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.binhdanhocvuso.gov.vn/static/paragon/static/paragon.min.dde0c3622b1c.css" />
+
+
+
+<div class="course-view page-content-container" id="course-container">
+    <header class="page-header has-secondary">
+        <div class="page-header-main">
+            <nav aria-label="Phác Thảo Khóa Học" class="sr-is-focusable" tabindex="-1">
+                <h2 class="hd hd-3 page-title">Chương trình Phổ cập kỹ năng số dành cho cán bộ, công chức, viên chức và người lao động trong cơ quan nhà nước</h2>
+            </nav>
+        </div>
+        <div class="page-header-secondary">
+            <div class="form-actions">
+                    <a class="btn btn-primary action-resume-course" href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@course+block@course">
+                            <span data-action-type="start">Bắt đầu học</span>
+                    </a>
+            </div>
+        </div>
+    </header>
+    <div class="page-content">
+        <div class="page-content-main">
+                
+
+
+
+
+
+
+
+
+
+    
+    
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/bundles/CourseGoals.f1cec630cc6bcf51b120.bb9841ecda1f.js" ></script>
+      <script type="text/javascript">
+        
+    new CourseGoals({
+        goalApiUrl: "https://lamdong.binhdanhocvuso.gov.vn/api/course_goals/v0/course_goals/",
+        courseId: "course\u002Dv1:LamDong+LamDong\u002DCCVC+LD02",
+        username: "060200010846",
+    });
+
+      </script>
+
+
+
+
+                
+
+
+
+
+
+
+
+<main role="main" class="course-outline" id="main" tabindex="-1">
+    
+
+
+
+
+
+
+
+
+
+
+        <button class="btn btn-primary"
+                id="expand-collapse-outline-all-button"
+                aria-expanded="false"
+                aria-controls="course-outline-block-tree"
+                >
+          <span class="expand-collapse-outline-all-extra-padding" id="expand-collapse-outline-all-span">Mở rộng tất cả</span>
+        </button>
+        <ol class="block-tree accordion"
+            id="course-outline-block-tree"
+            aria-labelledby="expand-collapse-outline-all-button">
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="true"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@1246d9f05af34f8489180305be024ade_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@1246d9f05af34f8489180305be024ade">
+                        <span class="fa fa-chevron-right fa-rotate-90" aria-hidden="true"></span>
+                        <h3 class="section-title">Bài 1: Kiến thức cơ bản về Chuyển đổi số</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel "
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@1246d9f05af34f8489180305be024ade_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@1246d9f05af34f8489180305be024ade">
+                
+                        <li class="subsection accordion current graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@5a4fff700df845e6adfe02a217cd5016"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@5a4fff700df845e6adfe02a217cd5016"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Video bài giảng 1
+                                          (2 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="(học và trả lời câu hỏi để tích điểm Video)"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@fc50002cf8dc467c9367087cec13b0ef"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@fc50002cf8dc467c9367087cec13b0ef"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Câu hỏi ôn tập Bài 1
+                                          (16 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="Câu hỏi ôn tập"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@6c9d535d99cc4b698b8c3b769497d8da_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@6c9d535d99cc4b698b8c3b769497d8da">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">Bài 2: Khai thác thông tin, dữ liệu số trong hoạt động công vụ và công tác</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@6c9d535d99cc4b698b8c3b769497d8da_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@6c9d535d99cc4b698b8c3b769497d8da">
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@2128a1191f6d47f098b14feb1c3da3b2"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@2128a1191f6d47f098b14feb1c3da3b2"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Video bài giảng 2
+                                          (2 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="(học và trả lời câu hỏi để tích điểm Video)"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@a44ab6736f5f4304a8e7944df987360d"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@a44ab6736f5f4304a8e7944df987360d"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Câu hỏi ôn tập Bài 2
+                                          (20 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="Câu hỏi ôn tập"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@80d9959555db49a6a8bdd73eab445b65_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@80d9959555db49a6a8bdd73eab445b65">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">Bài 3: Giao tiếp và hợp tác trên môi trường số đáp ứng yêu cầu công tác</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@80d9959555db49a6a8bdd73eab445b65_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@80d9959555db49a6a8bdd73eab445b65">
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@8049895e94294d0e850953e581c8299c"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@8049895e94294d0e850953e581c8299c"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Video bài giảng 3
+                                          (2 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="(học và trả lời câu hỏi để tích điểm Video)"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@3aff36a0e434462e8d79d9cc66a551bd"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@3aff36a0e434462e8d79d9cc66a551bd"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Câu hỏi ôn tập Bài 3
+                                          (15 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="Câu hỏi ôn tập"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@99cfe08343ec4f67bcfccc00fb7c5c1c_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@99cfe08343ec4f67bcfccc00fb7c5c1c">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">Bài 4. Sáng tạo và tích hợp nội dung số trong hoạt động công vụ và công tác và công vụ</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@99cfe08343ec4f67bcfccc00fb7c5c1c_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@99cfe08343ec4f67bcfccc00fb7c5c1c">
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@393402e59f8e4610867e6b308de9d1a4"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@393402e59f8e4610867e6b308de9d1a4"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Video bài giảng 4
+                                          (2 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="(học và trả lời câu hỏi để tích điểm Video)"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@c07bda48c835402195769afc771407c7"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@c07bda48c835402195769afc771407c7"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Câu hỏi ôn tập Bài 4
+                                          (19 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="Câu hỏi ôn tập"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c96b2c009d944774b3d3eea12850a65e_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c96b2c009d944774b3d3eea12850a65e">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">Bài 5: Đảm bảo an toàn và bảo mật thông tin dữ liệu trên môi trường số cơ quan nhà nước</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c96b2c009d944774b3d3eea12850a65e_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c96b2c009d944774b3d3eea12850a65e">
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@15c78558d76d4382a9dbe2407d7e7c20"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@15c78558d76d4382a9dbe2407d7e7c20"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Video bài giảng 5
+                                          (1 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="(học và trả lời câu hỏi để tích điểm Video)"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@6b4f8be6543043d99bc6d36a6f1e525e"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@6b4f8be6543043d99bc6d36a6f1e525e"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Câu hỏi ôn tập Bài 5
+                                          (20 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="Câu hỏi ôn tập"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@5624a1268f0f43718e3a17a2851145ef_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@5624a1268f0f43718e3a17a2851145ef">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">Bài 6: Giải quyết vấn đề bằng công nghệ số</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@5624a1268f0f43718e3a17a2851145ef_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@5624a1268f0f43718e3a17a2851145ef">
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@cebd321a492e4c0fb979fb4d137ef072"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@cebd321a492e4c0fb979fb4d137ef072"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Video bài giảng 6
+                                          (3 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="(học và trả lời câu hỏi để tích điểm Video)"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@407a38d1aae14c57a8535e7e94eaeace"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@407a38d1aae14c57a8535e7e94eaeace"
+                            >
+                                      <span class="icon fa fa-pencil-square-o" aria-hidden="true"></span>
+                                      <h4 class="subsection-title">
+                                          Câu hỏi ôn tập Bài 6
+                                          (17 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="localized-datetime subtitle-name"
+                                                        data-datetime=""
+                                                        data-string="Câu hỏi ôn tập"
+                                                        data-timezone="None"
+                                                        data-language="vi"
+                                                        data-format="%d-%m-%Y"
+                                                    ></span>
+
+                                                <span class="sr">&nbsp;Nội dung này có tính điểm</span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section ">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@d4878e8fb29647bd893c311e9956f60a_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@d4878e8fb29647bd893c311e9956f60a">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">THỰC HÀNH</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@d4878e8fb29647bd893c311e9956f60a_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@d4878e8fb29647bd893c311e9956f60a">
+                
+                        <li class="subsection accordion   " data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@e228f70d21d24a9eb2baee4521228194"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@e228f70d21d24a9eb2baee4521228194"
+                            >
+                                      <h4 class="subsection-title">
+                                          Bài thực hành 1: Hướng dẫn sử dụng Canva
+                                      </h4>
+                                        <div class="details">
+
+                
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion   " data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@8c166695f65743e3b5c74de4ba036d78"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@8c166695f65743e3b5c74de4ba036d78"
+                            >
+                                      <h4 class="subsection-title">
+                                          Bài thực hành 2: GGDocs kết hợp ChatGPT
+                                      </h4>
+                                        <div class="details">
+
+                
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion   " data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@0b3184c60c214d618afbe4914a1d639c"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@0b3184c60c214d618afbe4914a1d639c"
+                            >
+                                      <h4 class="subsection-title">
+                                          Bài thực hành 3: Hướng dẫn tạo Infographic
+                                      </h4>
+                                        <div class="details">
+
+                
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            
+                <li class="outline-item section scored">
+                    <button class="section-name accordion-trigger outline-button"
+                            aria-expanded="false"
+                            aria-controls="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c8fca7da5d2044e8a8992c150bc86341_contents"
+                            id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c8fca7da5d2044e8a8992c150bc86341">
+                        <span class="fa fa-chevron-right " aria-hidden="true"></span>
+                        <h3 class="section-title">BÀI KIỂM TRA CUỐI KHÓA</h3>
+                    </button>
+                    <ol class="outline-item accordion-panel is-hidden"
+                        id="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c8fca7da5d2044e8a8992c150bc86341_contents"
+                        aria-labelledby="block-v1:LamDong+LamDong-CCVC+LD02+type@chapter+block@c8fca7da5d2044e8a8992c150bc86341">
+                
+                        <li class="subsection accordion  graded scored" data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@fa20826d4d854d3c97d25a6dbdcc7314"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@fa20826d4d854d3c97d25a6dbdcc7314"
+                            >
+                                      <h4 class="subsection-title">
+                                          Bài kiểm tra
+                                          (35 câu hỏi)
+                                      </h4>
+                                        <div class="details">
+
+                
+                                            <span class="subtitle">
+                                                    <span
+                                                        class="menu-icon icon fa fa-clock-o eligible"
+                                                        aria-hidden="true"
+                                                    ></span>
+                                                    <span class="subtitle-name">
+                                                        Bài kiểm tra tính giờ
+                                                    </span>
+
+                                                        <span
+                                                            class="localized-datetime subtitle-name"
+                                                            data-datetime=""
+                                                            data-string="Kiểm tra Đánh giá"
+                                                            data-timezone="None"
+                                                            data-language="vi"
+                                                            data-format="%d-%m-%Y"
+                                                        ></span>
+                                            </span>
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                
+                        <li class="subsection accordion   " data-start-time="2025-12-31 17:00:00+07:00" random-time="True" data-random-duration="2">
+                            <a
+                                href="https://lamdong.binhdanhocvuso.gov.vn/courses/course-v1:LamDong+LamDong-CCVC+LD02/jump_to/block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@207dab31f454473cbb584090e7823cbf"
+                                class="subsection-text outline-button"
+                                id="block-v1:LamDong+LamDong-CCVC+LD02+type@sequential+block@207dab31f454473cbb584090e7823cbf"
+                            >
+                                      <h4 class="subsection-title">
+                                          Kết quả bài kiểm tra
+                                      </h4>
+                                        <div class="details">
+
+                
+                                        </div> <!-- /details -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+        </ol>
+</main>
+
+
+  
+  <script type="text/javascript">
+    (function (require) {
+        require(['https://cdn.binhdanhocvuso.gov.vn/static/js/dateutil_factory.84670a6ecfae.js?raw'], function () {
+          require(['js/dateutil_factory'], function (DateUtilFactory) {
+            
+    DateUtilFactory.transform('.localized-datetime');
+
+          });
+        });
+    }).call(this, require || RequireJS.require);
+  </script>
+
+
+
+    
+    
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/bundles/CourseOutline.a833b1ab9157b5113afa.b4b16de4cbbc.js" ></script>
+      <script type="text/javascript">
+        
+    new CourseOutline();
+
+      </script>
+
+
+<script>
+    var lstElementToHide = $("li[random-time='True']");
+    lstElementToHide.each(function(index){
+        var id = $(this).find('a')[0].id
+        var hasShowed = sessionStorage.getItem(id);
+        var timeToShow = sessionStorage.getItem(`time-&lt;built-in function id&gt;`)
+        var willShow = new Date(timeToShow);
+        var now = new Date();
+        if (!hasShowed){
+            var self = this;
+            var time = $(this).attr("data-start-time");
+            var randomDuration = parseInt($(this).attr("data-random-duration"));
+            var startDate = new Date(time);
+            var differenceValue =(now.getTime() - startDate.getTime()) / 1000;
+            differenceValue /= 60;
+            if (differenceValue >= 0 && differenceValue <= randomDuration){
+                var randomTime =(Math.random() * (randomDuration-differenceValue)).toFixed(2,);
+                $(this).hide();
+                setTimeout(() => {
+                    $(self).show();
+                }, parseInt(parseFloat(randomTime)*60)*1000)
+                sessionStorage.setItem(id, true)
+                sessionStorage.setItem(`time-&lt;built-in function id&gt;`, new Date(now.setSeconds(parseInt(parseFloat(randomTime)*60))))
+            }
+        }
+        if(willShow && willShow >= now){
+            $(this).hide();
+            var diffSecond = willShow.getTime() - now.getTime();
+            setTimeout(() => {
+                $(self).show();
+            }, diffSecond)
+        }
+    })
+</script>
+
+        </div>
+        <aside class="page-content-secondary course-sidebar">
+                <div class="section section-tools">
+                    <h3 class="hd-6 section-title">Công cụ khóa học</h3>
+                    <ul class="list-unstyled">
+                            <li class="course-tool">
+                                    <a class="course-tool-link" data-analytics-id="edx.bookmarks" href="/courses/course-v1:LamDong+LamDong-CCVC+LD02/bookmarks/">
+                                        <span class="icon fa fa-bookmark" aria-hidden="true"></span>
+                                        Các bài học đã lưu
+                                    </a>
+                            </li>
+                    </ul>
+                </div>
+                <div class="section section-dates">
+                    
+
+
+
+
+
+
+
+  
+  <script type="text/javascript">
+    (function (require) {
+        require(['https://cdn.binhdanhocvuso.gov.vn/static/js/dateutil_factory.84670a6ecfae.js?raw'], function () {
+          require(['js/dateutil_factory'], function (DateUtilFactory) {
+            
+    DateUtilFactory.transform('.localized-datetime');
+
+          });
+        });
+    }).call(this, require || RequireJS.require);
+  </script>
+
+
+                </div>
+        </aside>
+    </div>
+        
+
+
+
+
+
+
+
+
+
+    
+    
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/bundles/CourseSock.207e89e610bb26d251c9.713b569749c9.js" ></script>
+      <script type="text/javascript">
+        
+    new CourseSock({
+        el:'.verification-sock'
+    });
+
+      </script>
+
+
+</div>
+
+
+
+    
+    
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/bundles/CourseHome.8f79f1130ddecdfd2846.f317ec525dd8.js" ></script>
+      <script type="text/javascript">
+        
+    new CourseHome({
+        courseRunKey: "course\u002Dv1:LamDong+LamDong\u002DCCVC+LD02",
+        resumeCourseLink: ".action-resume-course",
+        courseToolLink: ".course-tool-link",
+        goalApiUrl: "https://lamdong.binhdanhocvuso.gov.vn/api/course_goals/v0/course_goals/",
+        username: "060200010846",
+        courseId: "course\u002Dv1:LamDong+LamDong\u002DCCVC+LD02",
+    });
+
+      </script>
+
+
+
+    
+    
+    <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/bundles/Enrollment.386cf85a0a692c7cfe27.2250e39dea08.js" ></script>
+      <script type="text/javascript">
+        
+    new CourseEnrollment('.enroll-btn', 'course\u002Dv1:LamDong+LamDong\u002DCCVC+LD02');
+
+      </script>
+
+
+
+  
+  <script type="text/javascript">
+    (function (require) {
+        require(['https://cdn.binhdanhocvuso.gov.vn/static/js/commerce/track_ecommerce_events.0a92c313c996.js?raw'], function () {
+          require(['js/commerce/track_ecommerce_events'], function (TrackECommerceEvents) {
+            
+
+  var personalizedLearnerSchedulesLink = $(".personalized_learner_schedules_button");
+  var fbeLink = $("#FBE_banner");
+  var welcomeLink = $("#welcome");
+  var sockLink = $("#sock");
+  var upgradeDateLink = $("#course_home_dates");
+  var GreenUpgradeLink = $("#green_upgrade");
+  var courseToolsUpgradeLink = $(document.querySelectorAll("[data-analytics-id='edx.tool.verified_upgrade']"));
+  var GreenUpgradeLink = $("#green_upgrade");
+  var certificateUpsellLink = $("#certificate_upsell");
+
+    TrackECommerceEvents.trackUpsellClick(personalizedLearnerSchedulesLink, 'course_home_upgrade_shift_dates', {
+      pageName: "course_home",
+      linkType: "button",
+      linkCategory: "personalized_learner_schedules"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(fbeLink, 'course_home_audit_access_expires', {
+      pageName: "course_home",
+      linkType: "link",
+      linkCategory: "FBE_banner"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(welcomeLink, 'course_home_welcome', {
+      pageName: "course_home",
+      linkType: "link",
+      linkCategory: "welcome"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(sockLink, 'course_home_sock', {
+      pageName: "course_home",
+      linkType: "button",
+      linkCategory: "green_upgrade"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(upgradeDateLink, 'course_home_dates', {
+      pageName: "course_home",
+      linkType: "link",
+      linkCategory: "(none)"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(GreenUpgradeLink, 'course_home_green', {
+      pageName: "course_home",
+      linkType: "button",
+      linkCategory: "green_upgrade"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(courseToolsUpgradeLink, 'course_home_course_tools', {
+      pageName: "course_home",
+      linkType: "link",
+      linkCategory: "(none)"
+    });
+
+    TrackECommerceEvents.trackUpsellClick(certificateUpsellLink, 'course_home_certificate', {
+        pageName: "course_home",
+        linkType: "link",
+        linkCategory: "(none)"
+      });
+
+
+          });
+        });
+    }).call(this, require || RequireJS.require);
+  </script>
+ 
+
+
+
+      
+    </div>
+
+        
+
+
+
+
+
+<footer class="footer" role="contentinfo" aria-label="Page Footer"
+>
+
+  <div class="body-footer">
+    <div class="body-footer__container">
+        <a href="/">
+            <img src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/images/logo-footer.51cdd82108d3.svg" alt="Logo" class="body-footer__brand">
+        </a>
+        <div class="footer-contact">
+          <p class="footer-contact__title">Thông tin liên hệ</p>
+          <p class="footer-contact__item">
+            <img src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/images/ic-map.91a2b296d654.svg" alt="location" class="footer-contact__icon">
+            <span>
+              Tầng 8, Trung tâm hành chính tỉnh, số 36 Trần Phú, 
+              <br>
+              phường Xuân Hương - Đà Lạt, tỉnh Lâm Đồng
+            </span>
+          </p>
+        </div>
+    </div>
+    <div class="body-mentions">
+        <div class="body-mentions__container">
+
+            <div class="body-mentions__poweredby">
+                Hệ thống được xây dựng và vận hành bởi
+                <br class="d-md-none">
+                Trung tâm Công nghệ và giải pháp chuyển đổi số trong giáo dục.
+                <a href="https://soict.hust.edu.vn/bo-phan/trung-tam-cong-nghe-va-giai-phap-chuyen-doi-so-trong-giao-duc" target="_blank" class="text-nowrap">(EdTech Centre)</a>
+            </div>
+
+        </div>
+    </div>
+  </div>
+
+</footer>
+
+
+  
+
+    <link href="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/css/lms-footer-edx.32d253d18219.css" rel="stylesheet" type="text/css" />
+
+
+
+
+
+<style>
+</style>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/js/feedback.adcc4a7be37c.js"></script>
+
+
+  </div>
+
+  
+
+
+
+
+
+<script type="text/javascript">
+    // Fast Preview was introduced in 2.5. However, it
+    // causes undesirable flashing/font size changes when
+    // MathJax is used for interactive preview (equation editor).
+    // Setting processSectionDelay to 0 (see below) fully eliminates
+    // fast preview, but to reduce confusion, we are also setting
+    // the option as displayed in the context menu to false.
+    // When upgrading to 2.6, check if this variable name changed.
+    window.MathJax = {
+      menuSettings: {CHTMLpreview: false}
+    };
+</script>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [
+        ["\\(","\\)"],
+        ['[mathjaxinline]','[/mathjaxinline]']
+      ],
+      displayMath: [
+        ["\\[","\\]"],
+        ['[mathjax]','[/mathjax]']
+      ]
+    }
+  });
+</script>
+<script type="text/x-mathjax-config">
+
+  // In order to eliminate all flashing during interactive
+  // preview, it is necessary to set processSectionDelay to 0
+  // (remove delay between input and output phases). This
+  // effectively disables fast preview, regardless of
+  // the fast preview setting as shown in the context menu.
+  MathJax.Hub.processSectionDelay = 0;
+
+  MathJax.Hub.signal.Interest(function(message) {
+    if(message[0] === "End Math") {
+        set_mathjax_display_div_settings();
+    }
+  });
+  function set_mathjax_display_div_settings() {
+    $('.MathJax_Display').each(function( index ) {
+      this.setAttribute('tabindex', '0');
+      this.setAttribute('aria-live', 'off');
+      this.removeAttribute('role');
+      this.removeAttribute('aria-readonly');
+    });
+  }
+</script>
+
+<script type="text/javascript">
+    // Activating Mathjax accessibility files
+    window.MathJax = {
+        menuSettings: {
+            collapsible: true,
+            autocollapse: false,
+            explorer: true
+        }
+    };
+</script>
+
+<!-- This must appear after all mathjax-config blocks, so it is after the imports from the other templates.
+     It can't be run through static.url because MathJax uses crazy url introspection to do lazy loading of
+     MathJax extension libraries -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-MML-AM_HTMLorMML"></script>
+
+
+
+  
+
+  
+
+
+
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/vendor/noreferrer.aa62a3e70ffa.js" charset="utf-8"></script>
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/utils/navigation.08930e16ab3d.js" charset="utf-8"></script>
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/header/header.309a1243e175.js"></script>
+  
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/js/src/jquery_extend_patch.54dddef28d15.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script type="text/javascript" src="https://cdn.binhdanhocvuso.gov.vn/static/theme-lam-dong/js/main.e142dc23c225.js"></script>
+</body>
+</html>
+
+

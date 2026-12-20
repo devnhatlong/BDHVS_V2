@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "BDHVS - Mục lục khóa học",
+  "version": "0.1.0",
+  "description": "Xem nhanh danh sách bài học của các khóa trên nền tảng Bình dân học vụ số.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://*.binhdanhocvuso.gov.vn/*"],
+  "icons": {
+    "16": "icons/owl16.png",
+    "32": "icons/owl32.png",
+    "48": "icons/owl48.png",
+    "128": "icons/owl128.png"
+  },
+  "action": {
+    "default_title": "Mục lục khóa học",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/owl16.png",
+      "32": "icons/owl32.png",
+      "48": "icons/owl48.png",
+      "128": "icons/owl128.png"
+    }
+  }
+}
