@@ -1,4 +1,4 @@
-/* Bảng học tập: Tiến độ · Ôn tập · Tóm tắt · Nhắc học & Cài đặt */
+/* Bảng học tập: Tiến độ · Ôn tập · Nhắc học & Cài đặt */
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...children) => {
@@ -277,51 +277,12 @@ function renderList(pool) {
 }
 
 // =====================================================================
-// Tóm tắt
-// =====================================================================
-async function renderSummaries() {
-  const root = $("#tab-summaries");
-  const all = await store.get(KEYS.summaries, {});
-  const list = Object.entries(all).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
-  const settings = await getSettings();
-
-  const head = el("p", { className: "muted",
-    textContent: "Mở một trang bài học, bấm biểu tượng extension → \"Tóm tắt bài học (AI)\". Các bản tóm tắt được lưu ở đây." });
-  const warn = !settings.apiKey
-    ? el("p", { className: "error", textContent: "Chưa có API key Claude — vào tab Nhắc học & Cài đặt để nhập." })
-    : null;
-
-  if (!list.length) {
-    root.replaceChildren(head, warn || "", el("p", { className: "empty", textContent: "Chưa có bản tóm tắt nào." }));
-    return;
-  }
-
-  root.replaceChildren(head, warn || "", ...list.map(([key, r]) =>
-    el("section", { className: "card" },
-      el("div", { className: "row" },
-        el("h2", {}, lessonLink(r.url, r.title || r.url)),
-        el("button", { className: "secondary small-btn", title: "Xóa bản tóm tắt", onclick: async () => {
-          await store.update(KEYS.summaries, (s) => { delete s[key]; });
-          renderSummaries();
-        } }, icon("trash-2", { size: 14 }), "Xóa")),
-      el("div", { className: "muted small", textContent: [r.source, fmt(r.at)].filter(Boolean).join(" · ") }),
-      r.status === "pending" ? el("p", { className: "muted", textContent: "Đang tóm tắt…" })
-        : r.status === "error" ? el("p", { className: "error", textContent: r.error })
-        : el("div", { className: "summary-text", textContent: r.summary })
-    )));
-}
-
-// =====================================================================
 // Nhắc học & Cài đặt
 // =====================================================================
 async function renderSettings() {
   const root = $("#tab-settings");
   const s = await getSettings();
   const save = (patch) => store.update(KEYS.settings, (cur) => ({ ...cur, ...patch }));
-  const msg = el("span", { className: "muted" });
-
-  const keyInput = el("input", { type: "password", value: s.apiKey, placeholder: "sk-ant-…", className: "wide",
-    onchange: async (e) => { await save({ apiKey: e.target.value.trim() }); msg.textContent = "Đã lưu API key."; } });
 
   root.replaceChildren(
     el("section", { className: "card" },
@@ -337,24 +298,6 @@ async function renderSettings() {
       el("p", { className: "muted small",
         textContent: "Thông báo dựa trên danh sách bài học và lần quét tiến độ gần nhất. Hạn nộp lấy từ trang khóa học (khóa hiện tại chưa đặt hạn cho mục nào)." }),
       el("button", { className: "secondary", textContent: "Gửi thử thông báo", onclick: () => chrome.runtime.sendMessage({ type: "test-reminder" }) })
-    ),
-    el("section", { className: "card" },
-      el("h2", {}, icon("sparkles", { size: 18 }), "Tóm tắt bằng AI (Claude)"),
-      el("div", { className: "field" }, el("span", { textContent: "API key" }), keyInput,
-        el("button", { className: "secondary small-btn", title: "Hiện/ẩn API key", onclick: (e) => {
-          keyInput.type = keyInput.type === "password" ? "text" : "password";
-          const hidden = keyInput.type === "password";
-          e.currentTarget.replaceChildren(icon(hidden ? "eye" : "eye-off", { size: 14 }), hidden ? "Hiện" : "Ẩn");
-        } }, icon("eye", { size: 14 }), "Hiện")),
-      el("div", { className: "field" }, el("span", { textContent: "Model" }),
-        el("select", { onchange: (e) => save({ model: e.target.value }) },
-          [["claude-opus-5-5", "Claude Opus 5.5 (chất lượng cao nhất)"],
-           ["claude-sonnet-5-5", "Claude Sonnet 5.5 (cân bằng)"],
-           ["claude-haiku-5-5", "Claude Haiku 5.5 (rẻ, nhanh)"]]
-            .map(([v, t]) => el("option", { value: v, textContent: t, selected: v === s.model })))),
-      el("p", { className: "muted small",
-        textContent: "Lấy API key tại console.anthropic.com → API Keys. Key chỉ lưu trên máy này (chrome.storage.local) và chỉ gửi tới api.anthropic.com. Mỗi lần tóm tắt sẽ tính phí vào tài khoản của key." }),
-      msg
     )
   );
 }
@@ -362,7 +305,7 @@ async function renderSettings() {
 // =====================================================================
 // Điều hướng tab
 // =====================================================================
-const RENDER = { progress: renderProgress, review: renderReview, summaries: renderSummaries, settings: renderSettings };
+const RENDER = { progress: renderProgress, review: renderReview, settings: renderSettings };
 let activeTab = location.hash.slice(1) in RENDER ? location.hash.slice(1) : "progress";
 
 function showTab(name) {
@@ -374,10 +317,9 @@ function showTab(name) {
 }
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
-// Dữ liệu thay đổi (popup lưu câu hỏi, AI trả tóm tắt…) -> vẽ lại tab đang mở (trừ khi đang quét / đang làm thẻ).
+// Dữ liệu thay đổi (popup lấy lại danh sách…) -> vẽ lại tab Tiến độ (trừ khi đang quét).
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local" || scanning) return;
-  if (activeTab === "summaries" && changes[KEYS.summaries]) renderSummaries();
   if (activeTab === "progress" && (changes[KEYS.courses] || changes[KEYS.scan])) renderProgress();
 });
 

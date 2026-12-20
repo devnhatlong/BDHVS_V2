@@ -47,18 +47,17 @@ button, .tag { display: inline-flex; align-items: center; gap: 4px; }
 button.link-btn { background: #fff; color: #0b5cad; padding: 3px 8px; font-size: 12px; margin-bottom: 8px; }
 .small { font-size: 11px; }
 
-/* ---- Tóm tắt AI ---- */
-details.summary { margin-top: 12px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 8px; background: #fafaff; }
-details.summary > summary { font-size: 14px; }
-.summary-body { margin-top: 6px; }
-.summary-text { white-space: pre-wrap; margin-top: 4px; max-height: 320px; overflow: auto; }
-
 /* ---- Câu hỏi trên trang ---- */
 .quiz { margin-top: 12px; border-top: 1px solid #e5e7eb; padding-top: 8px; }
 .quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .quiz-head h2 { font-size: 14px; margin: 0; }
 .quiz > .meta { font-size: 12px; margin: 2px 0 6px; }
 button.send-all { padding: 3px 10px; font-size: 12px; }
+.head-actions { display: flex; gap: 6px; }
+button.secondary-btn { padding: 3px 10px; font-size: 12px; background: #fff; color: #0b5cad; }
+button.icon-btn { padding: 2px 4px; background: #fff; color: #6b7280; border-color: #e5e7eb; }
+button.icon-btn:hover { color: #0b5cad; border-color: #0b5cad; }
+button.copied { color: #166534 !important; border-color: #16a34a !important; }
 button.send-all.armed { background: #b45309; border-color: #b45309; }
 ol.q-list { list-style: none; margin: 0; padding: 0; }
 li.q { margin: 0 0 8px; padding: 8px; border: 1px solid #e5e7eb; border-radius: 8px; }

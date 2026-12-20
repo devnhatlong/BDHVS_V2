@@ -106,7 +106,6 @@ ol.qlist .q-text { font-weight: 600; }
 ol.qlist ul { list-style: none; padding-left: 8px; margin: 4px 0; }
 ol.qlist ul li.submitted { color: #075985; font-weight: 600; }
 
-.summary-text { white-space: pre-wrap; margin-top: 8px; }
 
 .field { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
 .field > span:first-child { min-width: 180px; color: #374151; }

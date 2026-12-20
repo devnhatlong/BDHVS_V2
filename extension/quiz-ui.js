@@ -38,6 +38,26 @@ function currentState(q, saved) {
       };
 }
 
+/** Chép văn bản vào clipboard, đổi icon nút thành dấu tích trong giây lát. */
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = [...btn.childNodes];
+    btn.replaceChildren(icon("check", { size: 14 }), btn.dataset.done || "");
+    btn.classList.add("copied");
+    setTimeout(() => { btn.replaceChildren(...old); btn.classList.remove("copied"); }, 1500);
+  } catch {
+    btn.title = "Không chép được vào clipboard";
+  }
+}
+
+/** Câu hỏi + các đáp án dạng văn bản. */
+function questionToText(q, n) {
+  const lines = [`Câu ${n}: ${q.question || q.title || q.problemId}`];
+  q.options.forEach((o, i) => lines.push(`${letter(i)}. ${o.text || o.value}`));
+  return lines.join("\n");
+}
+
 function questionItem(tab, q, idx, saved) {
   let state = currentState(q, saved);
 
@@ -67,7 +87,9 @@ function questionItem(tab, q, idx, saved) {
     });
     head.append(seek);
   }
-  head.append(tag);
+  const copyBtn = el("button", { className: "icon-btn", type: "button", title: "Sao chép câu hỏi và đáp án" }, icon("copy", { size: 14 }));
+  copyBtn.addEventListener("click", () => copyText(api.text(), copyBtn));
+  head.append(tag, copyBtn);
 
   const li = el("li", { className: "q" }, head,
     el("div", { className: "q-text", textContent: q.question || q.title || `Câu hỏi ${q.problemId}`, title: q.problemId })
@@ -92,6 +114,8 @@ function questionItem(tab, q, idx, saved) {
 
   const api = {
     li,
+    /** Văn bản để sao chép: câu hỏi và các đáp án. */
+    text: () => questionToText(q, idx + 1),
     /** Đã chọn đáp án và khác với đáp án đã gửi trước đó. */
     dirty: () => {
       const p = picked().map((o) => o.value);
@@ -182,10 +206,15 @@ async function loadPageQuestions() {
     refresh();
   });
 
+  const copyAll = el("button", { className: "secondary-btn", type: "button", title: "Sao chép tất cả câu hỏi và đáp án" },
+    icon("clipboard-list", { size: 14 }), "Sao chép tất cả");
+  copyAll.dataset.done = "Đã sao chép";
+  copyAll.addEventListener("click", () => copyText(items.map((it) => it.text()).join("\n\n"), copyAll));
+
   const box = el("section", { className: "quiz" },
     el("div", { className: "quiz-head" },
       el("h2", { textContent: hasVideo ? "Câu hỏi trong video" : "Câu hỏi trên trang" }),
-      sendAll
+      el("div", { className: "head-actions" }, copyAll, sendAll)
     ),
     summary,
     el("ol", { className: "q-list" }, items.map((it) => it.li))

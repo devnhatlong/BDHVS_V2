@@ -8,16 +8,13 @@ const KEYS = {
   bank: "questionBank",       // { problemId: { question, options[], answer[], status, unitId, unitTitle, unitUrl, courseId, seenAt } }
   scan: "unitScan",           // { itemId: { total, answered, title, at, error } }
   cards: "flashState",        // { problemId: { box, next } }
-  settings: "settings",
-  summaries: "summaries"      // { pageKey: { status, title, url, summary, source, at, error } }
+  settings: "settings"
 };
 
 const DEFAULT_SETTINGS = {
   remindEnabled: false,
   remindTime: "20:00",
-  dueDays: 3,
-  apiKey: "",
-  model: "claude-opus-5-5"
+  dueDays: 3
 };
 
 const store = {
@@ -39,11 +36,6 @@ const store = {
 async function getSettings() {
   return { ...DEFAULT_SETTINGS, ...(await store.get(KEYS.settings, {})) };
 }
-
-/** Khóa trang dùng cho tóm tắt: bỏ query/hash. */
-const pageKey = (url) => {
-  try { const u = new URL(url); return u.origin + u.pathname.replace(/\/+$/, ""); } catch { return url; }
-};
 
 const isAnswered = (q) => (q.attempts ?? 0) > 0 || ["correct", "incorrect", "partially-correct", "submitted"].includes(q.status);
 

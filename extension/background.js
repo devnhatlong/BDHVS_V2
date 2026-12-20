@@ -1,4 +1,4 @@
-/* Service worker: nhắc học (alarms + notifications) và tóm tắt bài bằng Claude API. */
+/* Service worker: nhắc học (alarms + notifications). */
 importScripts("lib/store.js");
 
 // ---------------- Nhắc học ----------------
@@ -85,83 +85,14 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && changes[KEYS.settings]) scheduleReminder();
 });
 
-// ---------------- Tóm tắt bằng Claude ----------------
-const API_URL = "https://api.anthropic.com/v1/messages";
-// Các model hỗ trợ fallbacks phía server khi bị bộ lọc an toàn từ chối.
-const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
-
-const SYSTEM_PROMPT = `Bạn là trợ lý học tập cho cán bộ, công chức đang học khóa "Bình dân học vụ số".
-Người dùng gửi phụ đề video bài giảng và/hoặc văn bản của một bài học. Hãy viết bản tóm tắt bằng tiếng Việt để người học đọc lại nhanh:
-- Mở đầu bằng 1–2 câu nêu bài học nói về điều gì.
-- "Ý chính": 4–8 gạch đầu dòng, mỗi dòng một ý ngắn gọn.
-- "Thuật ngữ cần nhớ": các khái niệm, văn bản pháp lý, số liệu quan trọng (nếu có), kèm giải thích một dòng.
-Chỉ dùng thông tin có trong nội dung được cung cấp; phụ đề tự động có thể sai chính tả, hãy hiểu theo ngữ cảnh.
-Trình bày bằng văn bản thuần, dùng "- " cho gạch đầu dòng, không dùng bảng.`;
-
-async function callClaude(settings, userText) {
-  const body = {
-    model: settings.model,
-    max_tokens: 16000,
-    output_config: { effort: "low" },
-    system: SYSTEM_PROMPT,
-    messages: [{ role: "user", content: userText }]
-  };
-  const headers = {
-    "content-type": "application/json",
-    "x-api-key": settings.apiKey,
-    "anthropic-version": "2026-10-21",
-    "anthropic-dangerous-direct-browser-access": "true"
-  };
-  if (FALLBACK_MODELS.has(settings.model)) {
-    body.fallbacks = "default";
-    headers["anthropic-beta"] = "server-side-fallback-2026-07-01";
-  }
-
-  const res = await fetch(API_URL, { method: "POST", headers, body: JSON.stringify(body) });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const msg = data?.error?.message || `HTTP ${res.status}`;
-    if (res.status === 401) throw new Error("API key không hợp lệ. Kiểm tra lại trong Cài đặt.");
-    if (res.status === 429) throw new Error("Đang bị giới hạn tốc độ, thử lại sau ít phút.");
-    if (res.status === 529) throw new Error("Máy chủ AI đang quá tải, thử lại sau.");
-    throw new Error(msg);
-  }
-  if (data.stop_reason === "refusal") throw new Error("AI từ chối tóm tắt nội dung này.");
-
-  let text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-  if (data.stop_reason === "max_tokens") text += "\n…(bản tóm tắt bị cắt do quá dài)";
-  if (!text) throw new Error("AI không trả về nội dung.");
-  return text;
-}
-
-async function summarize({ url, title, transcript, text }) {
-  const key = pageKey(url);
-  const settings = await getSettings();
-  const save = (rec) => store.update(KEYS.summaries, (all) => { all[key] = { url, title, ...rec, at: Date.now() }; });
-
-  if (!settings.apiKey) {
-    await save({ status: "error", error: "Chưa có API key. Vào Bảng học tập → Cài đặt để nhập." });
-    return;
-  }
-  const parts = [];
-  if (transcript) parts.push(`<phu_de_video>\n${transcript}\n</phu_de_video>`);
-  if (text) parts.push(`<van_ban_bai_hoc>\n${text}\n</van_ban_bai_hoc>`);
-  const source = [transcript && "phụ đề video", text && "văn bản bài"].filter(Boolean).join(" + ");
-
-  await save({ status: "pending", source });
-  try {
-    const summary = await callClaude(settings, `Bài học: ${title}\n\n${parts.join("\n\n")}`);
-    await save({ status: "done", source, summary });
-  } catch (e) {
-    await save({ status: "error", source, error: e.message || String(e) });
-  }
-}
+// ---------------- Dọn dữ liệu của tính năng tóm tắt AI đã bỏ ----------------
+chrome.runtime.onInstalled.addListener(async () => {
+  await chrome.storage.local.remove("summaries");
+  await store.update(KEYS.settings, (s) => { delete s.apiKey; delete s.model; });
+});
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-  if (msg?.type === "summarize") {
-    summarize(msg.payload);
-    sendResponse({ ok: true });
-  } else if (msg?.type === "test-reminder") {
+  if (msg?.type === "test-reminder") {
     runReminder(true).then(() => sendResponse({ ok: true }));
     return true;
   }
