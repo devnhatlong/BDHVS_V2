@@ -15,7 +15,6 @@ button {
   color: #fff;
   cursor: pointer;
 }
-button#copy { background: #fff; color: #0b5cad; }
 button:disabled { opacity: .5; cursor: default; }
 .muted { color: #6b7280; }
 .error { color: #b91c1c; }

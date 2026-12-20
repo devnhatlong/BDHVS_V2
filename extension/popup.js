@@ -2,9 +2,6 @@ const $ = (s) => document.querySelector(s);
 const statusEl = $("#status");
 const resultEl = $("#result");
 const loadBtn = $("#load");
-const copyBtn = $("#copy");
-
-let lastData = null;
 
 const setStatus = (text, cls = "muted") => {
   statusEl.textContent = text;
@@ -62,7 +59,6 @@ function render(data) {
 
 loadBtn.addEventListener("click", async () => {
   loadBtn.disabled = true;
-  copyBtn.disabled = true;
   resultEl.replaceChildren();
   setStatus("Đang lấy danh sách bài học…");
 
@@ -79,10 +75,9 @@ loadBtn.addEventListener("click", async () => {
 
     if (!result?.ok) throw new Error(result?.error || "Không lấy được dữ liệu.");
 
-    lastData = { ...result, savedAt: Date.now() };
-    await chrome.storage.local.set({ [STORAGE_KEY]: lastData });
-    render(lastData);
-    copyBtn.disabled = false;
+    const data = { ...result, savedAt: Date.now() };
+    await chrome.storage.local.set({ [STORAGE_KEY]: data });
+    render(data);
     setStatus(`Đã lấy ${result.courses.length} khóa học.`);
   } catch (e) {
     setStatus(e.message || String(e), "error");
@@ -94,9 +89,7 @@ loadBtn.addEventListener("click", async () => {
 // Mở popup: hiển thị lại danh sách đã lưu, không cần lấy lại
 chrome.storage.local.get(STORAGE_KEY).then(({ [STORAGE_KEY]: saved }) => {
   if (!saved?.courses) return;
-  lastData = saved;
   render(saved);
-  copyBtn.disabled = false;
   setStatus(`Đã lưu ${saved.courses.length} khóa học · cập nhật ${formatTime(saved.savedAt)}. Bấm "Lấy danh sách bài học" để làm mới.`);
 });
 
@@ -104,10 +97,4 @@ hydrateIcons();
 
 $("#dashboard").addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
-});
-
-copyBtn.addEventListener("click", async () => {
-  if (!lastData) return;
-  await navigator.clipboard.writeText(JSON.stringify(lastData, null, 2));
-  setStatus("Đã sao chép JSON vào clipboard.");
 });

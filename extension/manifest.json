@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BDHVS V2",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Xem nhanh danh sách bài học, theo dõi tiến độ, ôn tập và tóm tắt bài trên nền tảng Bình dân học vụ số.",
   "permissions": ["activeTab", "scripting", "storage", "alarms", "notifications"],
   "host_permissions": ["https://*.binhdanhocvuso.gov.vn/*", "https://api.anthropic.com/*"],
