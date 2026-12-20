@@ -100,6 +100,12 @@ chrome.storage.local.get(STORAGE_KEY).then(({ [STORAGE_KEY]: saved }) => {
   setStatus(`Đã lưu ${saved.courses.length} khóa học · cập nhật ${formatTime(saved.savedAt)}. Bấm "Lấy danh sách bài học" để làm mới.`);
 });
 
+hydrateIcons();
+
+$("#dashboard").addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+});
+
 copyBtn.addEventListener("click", async () => {
   if (!lastData) return;
   await navigator.clipboard.writeText(JSON.stringify(lastData, null, 2));

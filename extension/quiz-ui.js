@@ -7,13 +7,14 @@ const RESULTS_KEY = "quizResults"; // { problemId: { status, score, total, attem
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const letter = (i) => String.fromCharCode(65 + i);
 
+// [nhãn, class màu, icon Lucide]
 const STATUS = {
-  correct: ["✔ Đúng", "ok"],
-  incorrect: ["✘ Sai", "bad"],
-  "partially-correct": ["◐ Đúng một phần", "ok"],
-  submitted: ["Đã gửi", "sent"],
-  unanswered: ["Chưa làm", "todo"],
-  "": ["Chưa làm", "todo"]
+  correct: ["Đúng", "ok", "check"],
+  incorrect: ["Sai", "bad", "x"],
+  "partially-correct": ["Đúng một phần", "ok", "contrast"],
+  submitted: ["Đã gửi", "sent", "send"],
+  unanswered: ["Chưa làm", "todo", null],
+  "": ["Chưa làm", "todo", null]
 };
 
 const isDone = (s) => s && s !== "unanswered";
@@ -43,8 +44,8 @@ function questionItem(tab, q, idx, saved) {
   const tag = el("span", { className: "tag" });
   const info = el("span", { className: "result muted" });
   const paint = () => {
-    const [label, cls] = STATUS[state.status] || STATUS[""];
-    tag.textContent = label;
+    const [label, cls, ic] = STATUS[state.status] || STATUS[""];
+    tag.replaceChildren(ic ? icon(ic, { size: 12 }) : "", label);
     tag.className = `tag st-${cls}`;
     const parts = [];
     if (state.status === "correct" || state.status === "incorrect" || state.status === "partially-correct") {
@@ -57,7 +58,7 @@ function questionItem(tab, q, idx, saved) {
 
   const head = el("div", { className: "q-head" }, el("b", { textContent: `Câu ${idx + 1}` }));
   if (q.seconds != null) {
-    const seek = el("button", { className: "seek", textContent: `▶ ${mmss(q.seconds)}`, title: "Tua video tới câu hỏi" });
+    const seek = el("button", { className: "seek", title: "Tua video tới câu hỏi" }, icon("play", { size: 12 }), mmss(q.seconds));
     seek.addEventListener("click", async () => {
       // Tua về trước 1 giây để khi phát, câu hỏi bật lên đúng lúc.
       const r = await runInTab(tab, seekVideo, [q.videoId, Math.max(0, q.seconds - 1)]);
@@ -144,6 +145,15 @@ async function loadPageQuestions() {
   let result;
   try { result = await runInTab(tab, readPageQuestions); } catch { return; }
   if (!result?.ok || !result.questions.length) return;
+
+  // Lưu vào ngân hàng câu hỏi để ôn tập trong Bảng học tập.
+  const path = new URL(tab.url).pathname;
+  saveQuestionsToBank(result.questions, {
+    unitId: path.match(/\/courseware\/[^/]+\/([^/]+)/)?.[1] || "",
+    unitTitle: result.unit || tab.title || "",
+    unitUrl: tab.url,
+    courseId: decodeURIComponent(path.match(/\/courses\/([^/]+)/)?.[1] || "")
+  });
 
   const { [RESULTS_KEY]: results = {} } = await chrome.storage.local.get(RESULTS_KEY);
   const items = result.questions.map((q, i) => questionItem(tab, q, i, results[q.problemId]));

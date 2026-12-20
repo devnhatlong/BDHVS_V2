@@ -52,6 +52,10 @@ async function collectCourses() {
         const title = clean(sub.querySelector(".subsection-title")?.textContent);
         const q = title.match(/\((\d+)\s*câu hỏi\)/i);
         const subtitle = sub.querySelector(".subtitle-name")?.getAttribute("data-string") || "";
+        // Hạn nộp: edX ghi vào data-datetime của .localized-datetime (để trống nếu không có hạn).
+        const due = [...sub.querySelectorAll(".localized-datetime[data-datetime]")]
+          .map((n) => n.getAttribute("data-datetime"))
+          .find((v) => v && v !== "None") || "";
         chapter.items.push({
           id: a?.id || "",
           title,
@@ -64,7 +68,8 @@ async function collectCourses() {
             sub.classList.contains("complete") ||
             sub.classList.contains("completed") ||
             !!sub.querySelector(".complete-checkmark, .fa-check, .fa-check-circle"),
-          startTime: sub.getAttribute("data-start-time") || ""
+          startTime: sub.getAttribute("data-start-time") || "",
+          due
         });
       });
       chapters.push(chapter);

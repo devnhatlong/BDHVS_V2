@@ -139,6 +139,64 @@ async function submitAnswer(url, pairs) {
   }
 }
 
+/** Tải HTML một trang bài học bằng phiên đăng nhập của tab (để quét tiến độ). */
+async function fetchPageHtml(url) {
+  try {
+    const res = await fetch(url, { credentials: "include" });
+    if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+    if (/\/login|\/signin/.test(new URL(res.url).pathname)) return { ok: false, error: "Chưa đăng nhập hoặc phiên đã hết hạn" };
+    return { ok: true, url: res.url, html: await res.text() };
+  } catch (e) {
+    return { ok: false, error: String(e.message || e) };
+  }
+}
+
+/**
+ * Lấy nội dung bài để tóm tắt: phụ đề video (edX: .video[data-metadata].transcriptTranslationUrl)
+ * và văn bản của các khối HTML trên trang.
+ */
+async function readLessonText() {
+  const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
+  const transcripts = [];
+
+  for (const v of document.querySelectorAll(".video[data-metadata], [data-metadata]")) {
+    let meta;
+    try { meta = JSON.parse(v.getAttribute("data-metadata")); } catch { continue; }
+    const base = meta?.transcriptTranslationUrl;
+    if (!base) continue;
+    const langs = [...new Set([meta.transcriptLanguage, ...Object.keys(meta.transcriptLanguages || {}), "vi", "en"].filter(Boolean))];
+    for (const lang of langs) {
+      try {
+        const res = await fetch(new URL(base.replace("__lang__", lang), location.origin), { credentials: "include" });
+        if (!res.ok) continue;
+        const raw = await res.text();
+        let text = "";
+        try {
+          const j = JSON.parse(raw);
+          text = (j.text || []).join(" ");
+        } catch {
+          // Dạng .srt: bỏ số thứ tự và dòng thời gian.
+          text = raw.replace(/^\d+\s*$/gm, "").replace(/^[\d:,.]+\s*-->.*$/gm, "");
+        }
+        text = clean(new DOMParser().parseFromString(text, "text/html").body.textContent);
+        if (text) { transcripts.push(text); break; }
+      } catch { /* thử ngôn ngữ khác */ }
+    }
+  }
+
+  const texts = [...document.querySelectorAll(".xblock-student_view-html")]
+    .map((n) => clean(n.innerText || n.textContent))
+    .filter(Boolean);
+
+  return {
+    ok: true,
+    url: location.href,
+    title: clean(document.querySelector(".unit-title, h2.hd-2, .sequence-title, h1")?.textContent) || document.title,
+    transcript: transcripts.join("\n\n"),
+    text: texts.join("\n\n")
+  };
+}
+
 /**
  * Tua video videoId tới giây seconds.
  * Trình phát chỉ nhận lệnh tua khi đang chạy, nên: bấm phát -> chờ chạy -> tua.
