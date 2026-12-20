@@ -38,3 +38,19 @@ li a:hover { text-decoration: underline; }
   color: #3730a3;
 }
 .tag.done { background: #dcfce7; color: #166534; }
+.quiz { margin-top: 12px; border-top: 1px solid #e5e7eb; padding-top: 8px; }
+.quiz > h2 { font-size: 14px; margin: 0 0 4px; }
+.quiz > .meta { font-size: 12px; margin-bottom: 6px; }
+.quiz ul { list-style: none; padding-left: 0; }
+.quiz li { margin: 6px 0; }
+button.seek { padding: 1px 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+form.answer { margin: 4px 0 0 8px; font-size: 12px; }
+label.opt { display: flex; gap: 4px; align-items: flex-start; padding: 2px 4px; border-radius: 4px; cursor: pointer; color: #374151; }
+label.opt:hover { background: #f3f4f6; }
+label.opt input { margin: 2px 2px 0 0; flex: none; }
+label.opt b { flex: none; }
+.send-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+button.send { padding: 2px 12px; font-size: 12px; }
+.result { font-size: 12px; }
+.result.ok { color: #166534; font-weight: 600; }
+.result.bad { color: #b91c1c; font-weight: 600; }
