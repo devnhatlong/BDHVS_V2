@@ -1,0 +1,90 @@
+(async () => {
+    const answers = [
+        "C", "A", "B", "B",
+        "A", "B", "C", "C",
+        "A", "D", "B", "B",
+        "A", "C", "D", "A"
+    ];
+
+    const questions = [...document.querySelectorAll(".problems-wrapper")];
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    if (questions.length !== answers.length) {
+        console.error(`Số lượng câu hỏi không khớp: DOM=${questions.length}, answers=${answers.length}`);
+        return;
+    }
+
+    const waitSubmitted = async (q, timeoutMs = 8000) => {
+        const start = Date.now();
+        while (Date.now() - start < timeoutMs) {
+            const btn = q.querySelector("button.submit");
+            const busy = btn?.classList.contains("is-submitting") || btn?.disabled;
+            const statusClass = q.querySelector(".indicator-container .status")?.className || "";
+            const bannerShown = !q.querySelector(".notification-submit")?.classList.contains("is-hidden");
+            if (!busy && (statusClass.includes("submitted") || statusClass.includes("correct") || statusClass.includes("incorrect") || bannerShown)) {
+                return true;
+            }
+            await sleep(250);
+        }
+        return false;
+    };
+
+    const results = [];
+
+    for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const inputs = [...q.querySelectorAll('input[type="radio"]')];
+        const index = answers[i].charCodeAt(0) - 65;
+        const input = inputs[index];
+
+        if (!input || input.disabled) {
+            console.warn(`Câu ${i + 1}: Không thể chọn`);
+            results.push({ cau: i + 1, dapAn: answers[i], daChon: false, daGui: false, lyDo: "input_disabled_or_missing" });
+            continue;
+        }
+
+        q.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        if (!input.checked) {
+            input.click();
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        await sleep(500);
+
+        const submit = q.querySelector("button.submit");
+        if (!submit) {
+            results.push({ cau: i + 1, dapAn: answers[i], daChon: input.checked, daGui: false, lyDo: "no_submit_btn" });
+            continue;
+        }
+
+        if (submit.disabled && submit.getAttribute("data-should-enable-submit-button") !== "False") {
+            submit.disabled = false;
+        }
+
+        const coTheGui = !submit.disabled;
+        let daGui = false;
+        let trangThai = "disabled";
+
+        if (coTheGui) {
+            submit.click();
+            daGui = true;
+            const ok = await waitSubmitted(q);
+            trangThai = ok ? "submitted" : "timeout";
+        }
+
+        results.push({
+            cau: i + 1,
+            dapAn: answers[i],
+            daChon: input.checked,
+            coNutGui: true,
+            coTheGui,
+            daGui,
+            trangThai
+        });
+
+        await sleep(600);
+    }
+
+    console.table(results);
+})();

@@ -4,62 +4,98 @@
  */
 
 /**
- * Đọc InVideoQuizXBlockV2.config: { videoId: { "giây": "problemId", ... } }
- * và lấy nội dung câu hỏi từ phần tử có id problem_<problemId>.
+ * Đọc mọi câu hỏi (khối .problems-wrapper) trên trang bài học.
+ *
+ * Cấu trúc một câu (Open edX capa problem):
+ *   div#problem_<pid>.problems-wrapper[data-url][data-attempts-used][data-problem-score][data-problem-total-possible]
+ *     .problem-progress              "1 điểm (có tích lũy, không hiển thị kết quả)"
+ *     .wrapper-problem-response > p  nội dung câu hỏi
+ *     input[name=input_<pid>_2_1][value=choice_N] + label  đáp án
+ *     span.status.(submitted|correct|incorrect|unanswered)
+ *
+ * Câu hỏi trong video: InVideoQuizXBlockV2.config = { videoId: { "giây": pid } }
  */
-function readVideoQuizzes() {
+function readPageQuestions() {
   const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
-  const config = window.InVideoQuizXBlockV2?.config;
-  if (!config) return { ok: false, error: "Trang này không có câu hỏi trong video." };
+  const textOf = (node) => {
+    if (!node) return "";
+    const c = node.cloneNode(true);
+    c.querySelectorAll(".sr, script, style").forEach((n) => n.remove());
+    return clean(c.textContent);
+  };
 
-  const findProblem = (pid) =>
-    document.getElementById(`problem_${pid}`) ||
-    document.querySelector(`[data-problem-id$="${pid}"], [data-usage-id$="${pid}"], [id*="${pid}"]`);
-
-  const videos = [];
-  for (const [videoId, map] of Object.entries(config)) {
-    const questions = Object.entries(map || {})
-      .map(([sec, pid]) => {
-        const el = findProblem(pid);
-        const root = el?.querySelector(".problem") || el;
-        const title = clean(el?.querySelector(".problem-header")?.textContent);
-        const question = clean(
-          root?.querySelector("legend, .problem-group-label, .question-description, p")?.textContent
-        );
-        // Đáp án: lấy từ input radio/checkbox để biết name (input_<pid>_2_1) và value (choice_N).
-        const inputs = [...(root?.querySelectorAll("input[type=radio], input[type=checkbox]") || [])];
-        const options = inputs.map((inp) => ({
-          name: inp.name,
-          value: inp.value,
-          multi: inp.type === "checkbox",
-          checked: inp.checked,
-          text: clean((inp.closest("label") || document.querySelector(`label[for="${inp.id}"]`))?.textContent)
-        }));
-
-        // URL nộp bài: data-url của khối problem, nếu không có thì tự dựng từ course id.
-        let handler = el?.closest("[data-url]")?.dataset.url || el?.querySelector("[data-url]")?.dataset.url || "";
-        if (!handler) {
-          const course = location.pathname.match(/\/courses\/course-v1:([^/]+)/)?.[1];
-          if (course) {
-            const key = decodeURIComponent(course);
-            handler = `/courses/course-v1:${key}/xblock/block-v1:${key}+type@problem+block@${pid}/handler/xmodule_handler`;
-          }
-        }
-        const submitUrl = handler ? new URL(handler.replace(/\/+$/, "") + "/problem_check", location.origin).href : "";
-
-        const feedback = clean(el?.querySelector(".submission-feedback")?.textContent);
-        return { seconds: Number(sec), problemId: pid, title, question, options, submitUrl, feedback, found: !!el };
-      })
-      .sort((a, b) => a.seconds - b.seconds);
-    videos.push({ videoId, questions });
+  // pid -> { videoId, seconds }
+  const inVideo = new Map();
+  for (const [videoId, map] of Object.entries(window.InVideoQuizXBlockV2?.config || {})) {
+    for (const [sec, pid] of Object.entries(map || {})) inVideo.set(pid, { videoId, seconds: Number(sec) });
   }
-  return { ok: true, videos };
+
+  const course = location.pathname.match(/\/courses\/(course-v1:[^/]+)/)?.[1];
+  const fallbackHandler = (pid) => {
+    if (!course) return "";
+    const key = decodeURIComponent(course).replace(/^course-v1:/, "");
+    return `/courses/course-v1:${key}/xblock/block-v1:${key}+type@problem+block@${pid}/handler/xmodule_handler`;
+  };
+
+  const parse = (wrapper, pid) => {
+    const root = wrapper?.querySelector(".problem") || wrapper;
+    const options = [...(root?.querySelectorAll("input[type=radio], input[type=checkbox]") || [])].map((inp) => ({
+      name: inp.name,
+      value: inp.value,
+      multi: inp.type === "checkbox",
+      checked: inp.checked,
+      text: textOf(inp.closest("label") || document.querySelector(`label[for="${inp.id}"]`))
+    }));
+
+    const statusEl = root?.querySelector(".indicator-container .status, span.status");
+    const status = ["correct", "incorrect", "partially-correct", "submitted", "unanswered"]
+      .find((s) => statusEl?.classList.contains(s)) || "";
+
+    const ds = wrapper?.dataset || {};
+    const handler = ds.url || fallbackHandler(pid);
+    const num = (v) => (v == null || v === "None" || v === "" ? null : Number(v));
+
+    return {
+      problemId: pid,
+      found: !!wrapper,
+      title: textOf(wrapper?.querySelector(".problem-header")),
+      question: textOf(root?.querySelector(".wrapper-problem-response > p, legend, .problem-group-label, p")),
+      progress: textOf(wrapper?.querySelector(".problem-progress")),
+      options,
+      status,
+      attempts: num(ds.attemptsUsed),
+      score: num(ds.problemScore),
+      total: num(ds.problemTotalPossible),
+      feedback: textOf(wrapper?.querySelector(".submission-feedback")),
+      submitUrl: handler ? new URL(handler.replace(/\/+$/, "") + "/problem_check", location.origin).href : "",
+      ...(inVideo.get(pid) || {})
+    };
+  };
+
+  const questions = [];
+  const seen = new Set();
+  document.querySelectorAll(".problems-wrapper[id^='problem_']").forEach((w) => {
+    const pid = w.id.slice("problem_".length);
+    if (seen.has(pid)) return;
+    seen.add(pid);
+    questions.push(parse(w, pid));
+  });
+  // Câu hỏi video chưa có trong DOM thì vẫn liệt kê (để tua).
+  for (const pid of inVideo.keys()) if (!seen.has(pid)) questions.push(parse(null, pid));
+
+  return {
+    ok: true,
+    unit: clean(document.querySelector(".unit-title, h2.hd-2, .sequence .nav-item.active")?.textContent),
+    questions
+  };
 }
 
 /**
  * Nộp đáp án: POST form-urlencoded tới .../xmodule_handler/problem_check
  * pairs: [[name, value], ...]  vd [["input_<pid>_2_1", "choice_1"]]
- * Server trả: { success: "correct"|"incorrect"|<thông báo lỗi>, contents, current_score, total_possible, attempts_used }
+ * Server trả: { success: "correct"|"incorrect"|"submitted"|<thông báo lỗi>,
+ *               contents, current_score, total_possible, attempts_used }
+ * "submitted" = bài cấu hình không hiển thị kết quả.
  */
 async function submitAnswer(url, pairs) {
   const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
@@ -78,18 +114,21 @@ async function submitAnswer(url, pairs) {
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
     const data = await res.json();
 
-    // Đọc dòng "đã dùng x/y lượt" từ HTML server trả về (không ghi đè lên trang để khỏi hỏng JS của trang).
+    // Đọc dòng phản hồi từ HTML server trả về (không ghi đè lên trang để khỏi hỏng JS của trang).
     let feedback = "";
     if (data.contents) {
       const doc = new DOMParser().parseFromString(data.contents, "text/html");
-      feedback = clean(doc.querySelector(".submission-feedback")?.textContent);
+      const fb = doc.querySelector(".submission-feedback");
+      fb?.querySelectorAll(".sr").forEach((n) => n.remove());
+      feedback = clean(fb?.textContent);
     }
 
-    const known = data.success === "correct" || data.success === "incorrect";
+    const status = ["correct", "incorrect", "partially-correct", "submitted"].includes(data.success)
+      ? data.success : "";
     return {
-      ok: known,
-      error: known ? "" : clean(data.success) || "Server không chấp nhận câu trả lời.",
-      correct: data.success === "correct",
+      ok: !!status,
+      error: status ? "" : clean(data.success) || "Server không chấp nhận câu trả lời.",
+      status,
       score: data.current_score,
       total: data.total_possible,
       attempts: data.attempts_used,

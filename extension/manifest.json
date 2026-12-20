@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BDHVS - Mục lục khóa học",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Xem nhanh danh sách bài học của các khóa trên nền tảng Bình dân học vụ số.",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["https://*.binhdanhocvuso.gov.vn/*"],
