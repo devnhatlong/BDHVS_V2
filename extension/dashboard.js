@@ -45,8 +45,10 @@ async function renderProgress(statusText = "") {
   const scan = await store.get(KEYS.scan, {});
 
   if (!data?.courses?.length) {
-    root.replaceChildren(el("p", { className: "empty",
-      textContent: "Chưa có danh sách bài học. Mở popup của extension trên trang khóa học và bấm \"Lấy danh sách bài học\"." }));
+    root.replaceChildren(el("p", {
+      className: "empty",
+      textContent: "Chưa có danh sách bài học. Mở popup của extension trên trang khóa học và bấm \"Lấy danh sách bài học\"."
+    }));
     return;
   }
 
@@ -60,8 +62,10 @@ async function renderProgress(statusText = "") {
   const toolbar = el("div", { className: "toolbar" }, scanBtn, filter,
     el("span", { className: "muted", textContent: statusText || `Danh sách cập nhật ${fmt(data.savedAt)}` }));
 
-  const hint = el("p", { className: "muted small",
-    textContent: "Quét = tải từng trang bài bằng phiên đăng nhập của tab binhdanhocvuso đang mở để đếm số câu đã nộp. Quét chỉ đọc, không nộp bài và không đánh dấu đã xem." });
+  const hint = el("p", {
+    className: "muted small",
+    textContent: "Quét = tải từng trang bài bằng phiên đăng nhập của tab binhdanhocvuso đang mở để đếm số câu đã nộp. Quét chỉ đọc, không nộp bài và không đánh dấu đã xem."
+  });
 
   const blocks = data.courses.map((c) => {
     const items = c.chapters.flatMap((ch) => ch.items);
@@ -159,8 +163,10 @@ async function renderReview() {
   const flash = await store.get(KEYS.cards, {});
 
   if (!bank.length) {
-    root.replaceChildren(el("p", { className: "empty",
-      textContent: "Chưa có câu hỏi nào. Mở các trang câu hỏi (popup sẽ tự lưu) hoặc bấm \"Quét tiến độ câu hỏi\" ở tab Tiến độ để lưu toàn bộ câu hỏi của khóa." }));
+    root.replaceChildren(el("p", {
+      className: "empty",
+      textContent: "Chưa có câu hỏi nào. Mở các trang câu hỏi (popup sẽ tự lưu) hoặc bấm \"Quét tiến độ câu hỏi\" ở tab Tiến độ để lưu toàn bộ câu hỏi của khóa."
+    }));
     return;
   }
 
@@ -180,8 +186,10 @@ async function renderReview() {
   const toolbar = el("div", { className: "toolbar" }, unitSel, modeBtns,
     el("span", { className: "muted", textContent: `${pool.length} câu · ${due.length} đến hạn ôn · ${learned} đã nhớ` }));
 
-  const note = el("p", { className: "muted small",
-    textContent: "Bài ôn tập được cài \"không hiển thị kết quả\" nên ở đây chỉ có đáp án bạn đã nộp, không có đáp án đúng. Hãy đối chiếu với nội dung bài giảng." });
+  const note = el("p", {
+    className: "muted small",
+    textContent: "Bài ôn tập được cài \"không hiển thị kết quả\" nên ở đây chỉ có đáp án bạn đã nộp, không có đáp án đúng. Hãy đối chiếu với nội dung bài giảng."
+  });
 
   const body = reviewMode === "cards" ? renderCard(due, pool, flash) : renderList(pool);
   root.replaceChildren(toolbar, note, body);
@@ -193,10 +201,12 @@ function renderCard(due, pool, flash) {
       el("div", { className: "hero-icon" }, icon("party-popper", { size: 40 })),
       el("h2", { textContent: "Đã ôn hết các thẻ đến hạn" }),
       el("p", { className: "muted", textContent: "Quay lại sau để ôn tiếp, hoặc ôn lại tất cả ngay." }),
-      el("button", { textContent: "Ôn lại tất cả ngay", onclick: async () => {
-        await store.update(KEYS.cards, (f) => { pool.forEach((q) => { if (f[q.problemId]) f[q.problemId].next = 0; }); });
-        renderReview();
-      } }));
+      el("button", {
+        textContent: "Ôn lại tất cả ngay", onclick: async () => {
+          await store.update(KEYS.cards, (f) => { pool.forEach((q) => { if (f[q.problemId]) f[q.problemId].next = 0; }); });
+          renderReview();
+        }
+      }));
   }
 
   if (!currentCard || !due.some((q) => q.problemId === currentCard)) {
@@ -217,25 +227,27 @@ function renderCard(due, pool, flash) {
     el("button", { className: "secondary", onclick: () => rate(q.problemId, false) }, icon("rotate-ccw"), "Ôn lại"),
     el("button", { onclick: () => rate(q.problemId, true) }, icon("check"), "Đã nhớ"));
 
-  const check = el("button", { textContent: "Kiểm tra", onclick: () => {
-    const picked = [...document.querySelectorAll("input[name=card]:checked")].map((i) => i.value);
-    opts.forEach((lab, i) => {
-      const v = q.options[i].value;
-      const mark = lab.querySelector(".mark");
-      if (q.answer?.includes(v)) {
-        lab.classList.add(q.status === "correct" ? "is-right" : q.status === "incorrect" ? "is-wrong" : "is-submitted");
-        const [ic, txt] = q.status === "correct" ? ["check", "bạn đã nộp · đúng"]
-          : q.status === "incorrect" ? ["x", "bạn đã nộp · sai"] : ["arrow-left", "bạn đã nộp"];
-        mark.replaceChildren(icon(ic, { size: 14 }), txt);
-      }
-    });
-    const same = picked.length && q.answer?.length && picked.length === q.answer.length && picked.every((v) => q.answer.includes(v));
-    feedback.textContent = !q.answer?.length
-      ? "Bạn chưa nộp câu này trên hệ thống."
-      : same ? "Bạn chọn giống đáp án đã nộp." : picked.length ? "Bạn chọn khác đáp án đã nộp — xem lại bài giảng nhé." : "";
-    check.classList.add("hidden");
-    grade.classList.remove("hidden");
-  } });
+  const check = el("button", {
+    textContent: "Kiểm tra", onclick: () => {
+      const picked = [...document.querySelectorAll("input[name=card]:checked")].map((i) => i.value);
+      opts.forEach((lab, i) => {
+        const v = q.options[i].value;
+        const mark = lab.querySelector(".mark");
+        if (q.answer?.includes(v)) {
+          lab.classList.add(q.status === "correct" ? "is-right" : q.status === "incorrect" ? "is-wrong" : "is-submitted");
+          const [ic, txt] = q.status === "correct" ? ["check", "bạn đã nộp · đúng"]
+            : q.status === "incorrect" ? ["x", "bạn đã nộp · sai"] : ["arrow-left", "bạn đã nộp"];
+          mark.replaceChildren(icon(ic, { size: 14 }), txt);
+        }
+      });
+      const same = picked.length && q.answer?.length && picked.length === q.answer.length && picked.every((v) => q.answer.includes(v));
+      feedback.textContent = !q.answer?.length
+        ? "Bạn chưa nộp câu này trên hệ thống."
+        : same ? "Bạn chọn giống đáp án đã nộp." : picked.length ? "Bạn chọn khác đáp án đã nộp - xem lại bài giảng nhé." : "";
+      check.classList.add("hidden");
+      grade.classList.remove("hidden");
+    }
+  });
 
   return el("div", { className: "card flash" },
     el("div", { className: "muted small" },
@@ -295,8 +307,10 @@ async function renderSettings() {
       el("div", { className: "field" }, el("span", { textContent: "Báo \"sắp hết hạn\" trước" }),
         el("input", { type: "number", min: 1, max: 30, value: s.dueDays, onchange: (e) => save({ dueDays: Number(e.target.value) || 3 }) }),
         el("span", { textContent: "ngày" })),
-      el("p", { className: "muted small",
-        textContent: "Thông báo dựa trên danh sách bài học và lần quét tiến độ gần nhất. Hạn nộp lấy từ trang khóa học (khóa hiện tại chưa đặt hạn cho mục nào)." }),
+      el("p", {
+        className: "muted small",
+        textContent: "Thông báo dựa trên danh sách bài học và lần quét tiến độ gần nhất. Hạn nộp lấy từ trang khóa học (khóa hiện tại chưa đặt hạn cho mục nào)."
+      }),
       el("button", { className: "secondary", textContent: "Gửi thử thông báo", onclick: () => chrome.runtime.sendMessage({ type: "test-reminder" }) })
     )
   );

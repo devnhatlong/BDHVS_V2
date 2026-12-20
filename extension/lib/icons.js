@@ -1,5 +1,5 @@
 /**
- * Icon Lucide (https://lucide.dev) v1.94.0 — ISC License, Copyright (c) Lucide Contributors.
+ * Icon Lucide (https://lucide.dev) v1.94.0 - ISC License, Copyright (c) Lucide Contributors.
  * Chỉ gói các icon extension dùng. Tạo lại bằng script build-icons (lucide-static).
  *
  * Dùng: icon("check")  -> <svg> element

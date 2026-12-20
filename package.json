@@ -1,0 +1,13 @@
+{
+  "name": "bdhvs-v2-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build tooling: obfuscate + đóng gói extension BDHVS V2 để phát hành.",
+  "scripts": {
+    "build": "node build.js",
+    "pack": "node build.js && powershell -NoProfile -Command \"Compress-Archive -Path dist/* -DestinationPath BDHVS-V2.zip -Force\""
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
