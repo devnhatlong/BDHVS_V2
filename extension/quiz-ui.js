@@ -316,11 +316,15 @@ async function loadPageQuestions() {
   quizEl.replaceChildren(box);
 }
 
-loadPageQuestions();
+// Chỉ chạy phần câu hỏi khi đã kích hoạt bản quyền.
+licenseReady.then((st) => {
+  if (!st.active) return;
+  loadPageQuestions();
 
-// Bấm bài học trong popup -> tab chuyển trang -> tải lại câu hỏi của trang mới.
-chrome.tabs.onUpdated.addListener(async (tabId, info) => {
-  if (info.status !== "complete") return;
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab?.id === tabId) loadPageQuestions();
+  // Bấm bài học trong popup -> tab chuyển trang -> tải lại câu hỏi của trang mới.
+  chrome.tabs.onUpdated.addListener(async (tabId, info) => {
+    if (info.status !== "complete") return;
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id === tabId) loadPageQuestions();
+  });
 });

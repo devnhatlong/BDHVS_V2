@@ -1,0 +1,13 @@
+name = "bdhvs-license"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# KV lưu danh sách key. Thay "id" bằng id thật sau khi chạy:
+#   npx wrangler kv namespace create LICENSES
+[[kv_namespaces]]
+binding = "LICENSES"
+id = "130e290c330e4cd8b8e8d63deb276168"
+
+# Secrets (KHÔNG đặt ở đây — nạp bằng lệnh, xem README):
+#   npx wrangler secret put SIGN_KEY
+#   npx wrangler secret put ADMIN_TOKEN

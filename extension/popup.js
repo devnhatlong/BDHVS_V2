@@ -86,15 +86,36 @@ loadBtn.addEventListener("click", async () => {
   }
 });
 
-// Mở popup: hiển thị lại danh sách đã lưu, không cần lấy lại
-chrome.storage.local.get(STORAGE_KEY).then(({ [STORAGE_KEY]: saved }) => {
-  if (!saved?.courses) return;
-  render(saved);
-  setStatus(`Đã lưu ${saved.courses.length} khóa học · cập nhật ${formatTime(saved.savedAt)}. Bấm "Lấy danh sách bài học" để làm mới.`);
-});
+// Khởi động ứng dụng khi đã kích hoạt bản quyền.
+function startApp() {
+  // Mở popup: hiển thị lại danh sách đã lưu, không cần lấy lại
+  chrome.storage.local.get(STORAGE_KEY).then(({ [STORAGE_KEY]: saved }) => {
+    if (!saved?.courses) return;
+    render(saved);
+    setStatus(`Đã lưu ${saved.courses.length} khóa học · cập nhật ${formatTime(saved.savedAt)}. Bấm "Lấy danh sách bài học" để làm mới.`);
+  });
 
-hydrateIcons();
+  hydrateIcons();
 
-$("#dashboard").addEventListener("click", () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+  $("#dashboard").addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+  });
+}
+
+// Cổng kích hoạt: chưa có license -> ẩn giao diện, hiện màn nhập mã.
+licenseReady.then((st) => {
+  if (st.active) {
+    startApp();
+    document.body.appendChild(
+      el("div", { className: "lic-foot", textContent: "Bản quyền: " + licenseFormatRemaining(st.licenseExp) })
+    );
+    return;
+  }
+  document.body.classList.add("gated");
+  document.querySelector("header").style.display = "none";
+  statusEl.style.display = "none";
+  resultEl.style.display = "none";
+  const q = document.getElementById("quiz");
+  if (q) q.style.display = "none";
+  licenseRenderGate($("#gate"), st, () => location.reload());
 });

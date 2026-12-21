@@ -314,6 +314,24 @@ async function renderSettings() {
       el("button", { className: "secondary", textContent: "Gửi thử thông báo", onclick: () => chrome.runtime.sendMessage({ type: "test-reminder" }) })
     )
   );
+
+  // --- Bản quyền ---
+  const key = await licenseGetKey();
+  root.append(
+    el("section", { className: "card" },
+      el("h2", {}, icon("check", { size: 18 }), "Bản quyền"),
+      el("div", { className: "field" }, el("span", { textContent: "Trạng thái" }),
+        el("b", { textContent: "Đã kích hoạt", style: "color:#047857" })),
+      el("div", { className: "field" }, el("span", { textContent: "Mã kích hoạt" }),
+        el("code", { textContent: licenseMaskKey(key) })),
+      el("div", { className: "field" }, el("span", { textContent: "Thời hạn" }),
+        el("b", { textContent: licenseFormatRemaining(licenseExp) })),
+      el("button", {
+        className: "secondary", textContent: "Đổi mã kích hoạt",
+        onclick: async () => { await licenseClear(); location.reload(); }
+      })
+    )
+  );
 }
 
 // =====================================================================
@@ -337,5 +355,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (activeTab === "progress" && (changes[KEYS.courses] || changes[KEYS.scan])) renderProgress();
 });
 
-hydrateIcons();
-showTab(activeTab);
+// Cổng kích hoạt: chưa có license -> ẩn nội dung, hiện màn nhập mã.
+let licenseExp = 0;
+licenseReady.then((st) => {
+  if (st.active) {
+    licenseExp = st.licenseExp || 0;
+    hydrateIcons();
+    showTab(activeTab);
+    return;
+  }
+  document.querySelector("header.top nav").style.display = "none";
+  document.querySelectorAll(".tab").forEach((t) => (t.style.display = "none"));
+  licenseRenderGate($("#gate"), st, () => location.reload());
+});

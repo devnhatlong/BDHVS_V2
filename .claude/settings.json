@@ -3,7 +3,27 @@
     "allow": [
       "Bash(npm --version)",
       "Bash(npm install *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(cat >> *)",
+      "Bash(node \"C:/Users/PV01/AppData/Local/Temp/claude/s/352253708034/scratchpad/crypto-test.mjs\")",
+      "Bash(node --check server/worker.js)",
+      "Bash(node --check server/admin.mjs)",
+      "Bash(node --check server/gen-keys.mjs)",
+      "Bash(cd /d/Project/DesktopApp/license_tool 2>/dev/null && echo \"=== cấu trúc ===\" && ls -la && echo \"=== các file code ===\" && find . -maxdepth 2 -type f \\\\\\( -name \"*.py\" -o -name \"*.js\" -o -name \"*.html\" -o -name \"*.json\" -o -name \"*.md\" -o -name \"*.cs\" -o -name \"*.ts\" \\\\\\) 2>/dev/null | head -40 || echo \"KHONG TRUY CAP DUOC\")",
+      "Read(//d/Project/DesktopApp/license_tool/**)",
+      "Bash(python --version 2>&1; cp \"D:/Project/DesktopApp/license_tool/utils/ui_kit.py\" server/ui_kit.py && echo \"đã copy ui_kit.py\" && ls server/)",
+      "Bash(python -m py_compile key_tool.py ui_kit.py)",
+      "Bash(node --check worker.js)",
+      "Bash(python -m py_compile server/key_tool.py server/ui_kit.py)",
+      "Bash(python -m py_compile key_tool.py)",
+      "Bash(python -c \"import json;json.load\\(open\\('extension/manifest.json',encoding='utf-8'\\)\\);print\\('manifest.json hợp lệ, version:', json.load\\(open\\('extension/manifest.json',encoding='utf-8'\\)\\)['version']\\)\")",
+      "Bash(python -c \"import json;d=json.load\\(open\\('extension/manifest.json',encoding='utf-8'\\)\\);print\\('manifest OK, version', d['version']\\)\")",
+      "Bash(python -m PyInstaller --version)",
+      "Bash(python -m PyInstaller --noconfirm --onefile --windowed --name \"License BDHVS V2\" --paths server --distpath server/dist --workpath server/build --specpath server server/key_tool.py)"
+    ],
+    "additionalDirectories": [
+      "\\dev",
+      "D:\\Project\\DesktopApp\\license_tool\\utils"
     ]
   }
 }
