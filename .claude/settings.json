@@ -19,7 +19,12 @@
       "Bash(python -c \"import json;json.load\\(open\\('extension/manifest.json',encoding='utf-8'\\)\\);print\\('manifest.json hợp lệ, version:', json.load\\(open\\('extension/manifest.json',encoding='utf-8'\\)\\)['version']\\)\")",
       "Bash(python -c \"import json;d=json.load\\(open\\('extension/manifest.json',encoding='utf-8'\\)\\);print\\('manifest OK, version', d['version']\\)\")",
       "Bash(python -m PyInstaller --version)",
-      "Bash(python -m PyInstaller --noconfirm --onefile --windowed --name \"License BDHVS V2\" --paths server --distpath server/dist --workpath server/build --specpath server server/key_tool.py)"
+      "Bash(python -m PyInstaller --noconfirm --onefile --windowed --name \"License BDHVS V2\" --paths server --distpath server/dist --workpath server/build --specpath server server/key_tool.py)",
+      "Bash(python -c \"import PIL; print\\('Pillow', PIL.__version__\\)\")",
+      "Bash(python -m py_compile server/ui_kit.py server/key_tool.py)",
+      "Bash(python -m PyInstaller --noconfirm --onefile --windowed --name \"License BDHVS V2\" --icon server/assets/logo.ico --add-data \"server/assets;assets\" --paths server --distpath server/dist --workpath server/build --specpath server server/key_tool.py)",
+      "Bash(python -m PyInstaller --noconfirm --onefile --windowed --name \"License BDHVS V2\" --icon server/assets/logo.ico --add-data \"assets;assets\" --paths server --distpath server/dist --workpath server/build --specpath server server/key_tool.py)",
+      "Bash(python -m PyInstaller --noconfirm --onefile --windowed --name \"License BDHVS V2\" --icon \"assets/logo.ico\" --add-data \"assets;assets\" --paths server --distpath server/dist --workpath server/build --specpath server server/key_tool.py)"
     ],
     "additionalDirectories": [
       "\\dev",

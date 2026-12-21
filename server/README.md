@@ -94,12 +94,16 @@ python server/key_tool.py
 
 ```bat
 python -m PyInstaller --noconfirm --onefile --windowed --name "License BDHVS V2" ^
+  --icon "assets/logo.ico" --add-data "assets;assets" ^
   --paths server --distpath server/dist --workpath server/build --specpath server ^
   server/key_tool.py
 ```
 
-Kết quả: `server/dist/License BDHVS V2.exe`. Chỉ cần cài PyInstaller một lần:
-`python -m pip install pyinstaller`.
+Kết quả: `server/dist/License BDHVS V2.exe` (đã nhúng logo owl + icon). Chỉ cần cài
+PyInstaller một lần: `python -m pip install pyinstaller`.
+
+> `--icon` và `--add-data` tính theo `--specpath` (thư mục `server/`), nên dùng `assets/...`
+> chứ không phải `server/assets/...`. Logo nằm ở `server/assets/` (tạo từ `extension/icons/owl128.png`).
 
 ## Quản lý key bằng dòng lệnh — `admin.mjs`
 

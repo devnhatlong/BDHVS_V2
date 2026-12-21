@@ -70,8 +70,9 @@ def S(px):
 
 
 def resource_path(relative):
-    """Đường dẫn tới file đi kèm — chạy được cả khi chạy .py lẫn khi đã đóng gói .exe."""
-    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    """Đường dẫn tới file đi kèm — chạy được cả khi chạy .py lẫn khi đã đóng gói .exe.
+    ui_kit.py nằm thẳng trong server/, nên assets/ cũng ở server/assets/."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
     return os.path.join(base, relative)
 
 
